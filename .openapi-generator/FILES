@@ -51,6 +51,7 @@ Models/BulkWhoisRequest.swift
 Models/BulkWhoisResponse.swift
 Models/ContactDetail.swift
 Models/ContactDetailsResponse.swift
+Models/ContactV3.swift
 Models/CountryMetadata.swift
 Models/Currency.swift
 Models/DatabaseFileStatus.swift
@@ -67,6 +68,7 @@ Models/DomainAvailabilityResponse.swift
 Models/DomainReputationInput.swift
 Models/DomainReputationResponse.swift
 Models/EligibilityInfo.swift
+Models/EligibilityInfoV3.swift
 Models/EvidenceSummary.swift
 Models/GeoAsn.swift
 Models/GeoCompany.swift
@@ -87,6 +89,7 @@ Models/NewlyStatus.swift
 Models/PersonalInformation.swift
 Models/PivotMatch.swift
 Models/RegistrarInformation.swift
+Models/RegistrarInformationV3.swift
 Models/RegistryData.swift
 Models/RelatedIoc.swift
 Models/ReputationIndicators.swift
@@ -94,10 +97,13 @@ Models/ReputationIntelligence.swift
 Models/ReputationSignal.swift
 Models/ReputationSignals.swift
 Models/ResellerContact.swift
+Models/ResellerContactV3.swift
 Models/ReverseDnsResponse.swift
 Models/ReverseDnsResponseV22.swift
 Models/ReverseDnsResponseV23.swift
+Models/ReverseWhoisCountResponse.swift
 Models/ReverseWhoisResponse.swift
+Models/ReverseWhoisV3Response.swift
 Models/RiskCategory.swift
 Models/Route.swift
 Models/SignupFraudDomain.swift
@@ -116,6 +122,7 @@ Models/SslCertificatePolicy.swift
 Models/SslExtensionsInfo.swift
 Models/SslPublicKeyInfo.swift
 Models/SslResponse.swift
+Models/SslResponseV2.swift
 Models/SslUnitInfo.swift
 Models/Subdomain.swift
 Models/SubdomainsResponse.swift
@@ -131,6 +138,7 @@ Models/WhoisHistoricalItem.swift
 Models/WhoisHistoricalResponse.swift
 Models/WhoisOrganization.swift
 Models/WhoisPerson.swift
+Models/WhoisRecordV3.swift
 Models/WhoisResponse.swift
 Models/WhoisRole.swift
 OpenAPIDateWithoutTime.swift
@@ -160,6 +168,7 @@ docs/BulkWhoisResponse.md
 docs/ContactDetail.md
 docs/ContactDetailsAPI.md
 docs/ContactDetailsResponse.md
+docs/ContactV3.md
 docs/CountryMetadata.md
 docs/Currency.md
 docs/DNSAPI.md
@@ -190,6 +199,7 @@ docs/DomainReputationAPI.md
 docs/DomainReputationInput.md
 docs/DomainReputationResponse.md
 docs/EligibilityInfo.md
+docs/EligibilityInfoV3.md
 docs/EvidenceSummary.md
 docs/GeoAsn.md
 docs/GeoCompany.md
@@ -213,6 +223,7 @@ docs/NewlyStatus.md
 docs/PersonalInformation.md
 docs/PivotMatch.md
 docs/RegistrarInformation.md
+docs/RegistrarInformationV3.md
 docs/RegistryData.md
 docs/RelatedIoc.md
 docs/ReputationIndicators.md
@@ -220,10 +231,13 @@ docs/ReputationIntelligence.md
 docs/ReputationSignal.md
 docs/ReputationSignals.md
 docs/ResellerContact.md
+docs/ResellerContactV3.md
 docs/ReverseDnsResponse.md
 docs/ReverseDnsResponseV22.md
 docs/ReverseDnsResponseV23.md
+docs/ReverseWhoisCountResponse.md
 docs/ReverseWhoisResponse.md
+docs/ReverseWhoisV3Response.md
 docs/RiskCategory.md
 docs/Route.md
 docs/SSLAPI.md
@@ -244,6 +258,7 @@ docs/SslCertificatePolicy.md
 docs/SslExtensionsInfo.md
 docs/SslPublicKeyInfo.md
 docs/SslResponse.md
+docs/SslResponseV2.md
 docs/SslUnitInfo.md
 docs/Subdomain.md
 docs/SubdomainsAPI.md
@@ -262,6 +277,7 @@ docs/WhoisHistoricalItem.md
 docs/WhoisHistoricalResponse.md
 docs/WhoisOrganization.md
 docs/WhoisPerson.md
+docs/WhoisRecordV3.md
 docs/WhoisResponse.md
 docs/WhoisRole.md
 git_push.sh

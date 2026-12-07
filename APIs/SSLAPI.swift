@@ -70,4 +70,63 @@ open class SSLAPI {
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
     }
+
+    /**
+     * enum for parameter format
+     */
+    public enum Format_sslLookupV2: String, CaseIterable {
+        case json = "json"
+        case xml = "xml"
+    }
+
+    /**
+     SSL certificate lookup (v2.0)
+     
+     - parameter domainName: (query) Domain to fetch the certificates for 
+     - parameter chain: (query) Set true to include the full certificate chain, up to the root. (optional, default to false)
+     - parameter sslRaw: (query) Set true to include the raw PEM text of the certificates. (optional, default to false)
+     - parameter format: (query)  (optional, default to .json)
+     - returns: SslResponseV2
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func sslLookupV2(domainName: String, chain: Bool? = nil, sslRaw: Bool? = nil, format: Format_sslLookupV2? = nil) async throws -> SslResponseV2 {
+        return try await sslLookupV2WithRequestBuilder(domainName: domainName, chain: chain, sslRaw: sslRaw, format: format).execute().body
+    }
+
+    /**
+     SSL certificate lookup (v2.0)
+     - GET /v2.0/ssl/live
+     - Real-time SSL certificates for a domain, fetched both with SNI and without SNI from the domain's IP address. 1 credit per certificate returned, or 0.5 per certificate with chain=true.
+     - API Key:
+       - type: apiKey apiKey (QUERY)
+       - name: ApiKeyAuth
+     - parameter domainName: (query) Domain to fetch the certificates for 
+     - parameter chain: (query) Set true to include the full certificate chain, up to the root. (optional, default to false)
+     - parameter sslRaw: (query) Set true to include the raw PEM text of the certificates. (optional, default to false)
+     - parameter format: (query)  (optional, default to .json)
+     - returns: RequestBuilder<SslResponseV2> 
+     */
+    open class func sslLookupV2WithRequestBuilder(domainName: String, chain: Bool? = nil, sslRaw: Bool? = nil, format: Format_sslLookupV2? = nil) -> RequestBuilder<SslResponseV2> {
+        let localVariablePath = "/v2.0/ssl/live"
+        let localVariableURLString = WhoisFreaksAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "domainName": (wrappedValue: domainName.encodeToJSON(), isExplode: true),
+            "chain": (wrappedValue: chain?.encodeToJSON(), isExplode: true),
+            "sslRaw": (wrappedValue: sslRaw?.encodeToJSON(), isExplode: true),
+            "format": (wrappedValue: format?.encodeToJSON(), isExplode: true),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<SslResponseV2>.Type = WhoisFreaksAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
 }

@@ -248,4 +248,142 @@ open class WHOISAPI {
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
     }
+
+    /**
+     * enum for parameter mode
+     */
+    public enum Mode_whoisReverseCount: String, CaseIterable {
+        case _default = "default"
+        case mini = "mini"
+    }
+
+    /**
+     * enum for parameter format
+     */
+    public enum Format_whoisReverseCount: String, CaseIterable {
+        case json = "json"
+        case xml = "xml"
+    }
+
+    /**
+     Count reverse WHOIS matches
+     
+     - parameter keyword: (query) Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)
+     - parameter email: (query) Email address in the WHOIS record, matched exactly or with * as a wildcard. (optional)
+     - parameter owner: (query) Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     - parameter company: (query) Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     - parameter mode: (query) Count with the same matching as the default or mini reverse WHOIS mode. In mini mode an email search looks in the registrant contact only. (optional, default to ._default)
+     - parameter exact: (query) Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)
+     - parameter includes: (query) Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. Not available with mode&#x3D;mini. (optional, default to "registrant")
+     - parameter format: (query)  (optional, default to .json)
+     - returns: ReverseWhoisCountResponse
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func whoisReverseCount(keyword: String? = nil, email: String? = nil, owner: String? = nil, company: String? = nil, mode: Mode_whoisReverseCount? = nil, exact: Bool? = nil, includes: String? = nil, format: Format_whoisReverseCount? = nil) async throws -> ReverseWhoisCountResponse {
+        return try await whoisReverseCountWithRequestBuilder(keyword: keyword, email: email, owner: owner, company: company, mode: mode, exact: exact, includes: includes, format: format).execute().body
+    }
+
+    /**
+     Count reverse WHOIS matches
+     - GET /v2.0/whois/reverse/count
+     - Count the domains a reverse WHOIS search by keyword, email, owner or company would return, without fetching them. Pass exactly one of keyword, email, owner or company. Above 500,000 matches the count is an estimate. 5 credits per call.
+     - API Key:
+       - type: apiKey apiKey (QUERY)
+       - name: ApiKeyAuth
+     - parameter keyword: (query) Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)
+     - parameter email: (query) Email address in the WHOIS record, matched exactly or with * as a wildcard. (optional)
+     - parameter owner: (query) Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     - parameter company: (query) Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     - parameter mode: (query) Count with the same matching as the default or mini reverse WHOIS mode. In mini mode an email search looks in the registrant contact only. (optional, default to ._default)
+     - parameter exact: (query) Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)
+     - parameter includes: (query) Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. Not available with mode&#x3D;mini. (optional, default to "registrant")
+     - parameter format: (query)  (optional, default to .json)
+     - returns: RequestBuilder<ReverseWhoisCountResponse> 
+     */
+    open class func whoisReverseCountWithRequestBuilder(keyword: String? = nil, email: String? = nil, owner: String? = nil, company: String? = nil, mode: Mode_whoisReverseCount? = nil, exact: Bool? = nil, includes: String? = nil, format: Format_whoisReverseCount? = nil) -> RequestBuilder<ReverseWhoisCountResponse> {
+        let localVariablePath = "/v2.0/whois/reverse/count"
+        let localVariableURLString = WhoisFreaksAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "keyword": (wrappedValue: keyword?.encodeToJSON(), isExplode: true),
+            "email": (wrappedValue: email?.encodeToJSON(), isExplode: true),
+            "owner": (wrappedValue: owner?.encodeToJSON(), isExplode: true),
+            "company": (wrappedValue: company?.encodeToJSON(), isExplode: true),
+            "mode": (wrappedValue: mode?.encodeToJSON(), isExplode: true),
+            "exact": (wrappedValue: exact?.encodeToJSON(), isExplode: true),
+            "includes": (wrappedValue: includes?.encodeToJSON(), isExplode: true),
+            "format": (wrappedValue: format?.encodeToJSON(), isExplode: true),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ReverseWhoisCountResponse>.Type = WhoisFreaksAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
+     * enum for parameter format
+     */
+    public enum Format_whoisReverseV3: String, CaseIterable {
+        case json = "json"
+        case xml = "xml"
+    }
+
+    /**
+     Reverse WHOIS lookup by email (v3.0)
+     
+     - parameter email: (query) Email address to search for, matched exactly or with * as a wildcard. 
+     - parameter includes: (query) Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. (optional, default to "registrant")
+     - parameter pageToken: (query) nextPageToken from the previous response. Leave out for the first page. (optional)
+     - parameter format: (query)  (optional, default to .json)
+     - returns: ReverseWhoisV3Response
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func whoisReverseV3(email: String, includes: String? = nil, pageToken: String? = nil, format: Format_whoisReverseV3? = nil) async throws -> ReverseWhoisV3Response {
+        return try await whoisReverseV3WithRequestBuilder(email: email, includes: includes, pageToken: pageToken, format: format).execute().body
+    }
+
+    /**
+     Reverse WHOIS lookup by email (v3.0)
+     - GET /v3.0/whois/reverse
+     - Find every domain whose WHOIS contacts carry an email address, from the search index. Results come 50 domains per page; pass nextPageToken from one response as pageToken to get the next page. totalRecords is approximate. 5 credits per page.
+     - API Key:
+       - type: apiKey apiKey (QUERY)
+       - name: ApiKeyAuth
+     - parameter email: (query) Email address to search for, matched exactly or with * as a wildcard. 
+     - parameter includes: (query) Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. (optional, default to "registrant")
+     - parameter pageToken: (query) nextPageToken from the previous response. Leave out for the first page. (optional)
+     - parameter format: (query)  (optional, default to .json)
+     - returns: RequestBuilder<ReverseWhoisV3Response> 
+     */
+    open class func whoisReverseV3WithRequestBuilder(email: String, includes: String? = nil, pageToken: String? = nil, format: Format_whoisReverseV3? = nil) -> RequestBuilder<ReverseWhoisV3Response> {
+        let localVariablePath = "/v3.0/whois/reverse"
+        let localVariableURLString = WhoisFreaksAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "email": (wrappedValue: email.encodeToJSON(), isExplode: true),
+            "includes": (wrappedValue: includes?.encodeToJSON(), isExplode: true),
+            "pageToken": (wrappedValue: pageToken?.encodeToJSON(), isExplode: true),
+            "format": (wrappedValue: format?.encodeToJSON(), isExplode: true),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ReverseWhoisV3Response>.Type = WhoisFreaksAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
 }
