@@ -5,6 +5,7 @@ APIHelper.swift
 APIs.swift
 APIs/ASNWHOISAPI.swift
 APIs/AccountAPI.swift
+APIs/ContactDetailsAPI.swift
 APIs/DNSAPI.swift
 APIs/DatabasesASNWHOISAPI.swift
 APIs/DatabasesDNSAPI.swift
@@ -22,6 +23,7 @@ APIs/GeolocationAPI.swift
 APIs/IPReputationAPI.swift
 APIs/IPWHOISAPI.swift
 APIs/SSLAPI.swift
+APIs/SignupFraudDetectionAPI.swift
 APIs/SubdomainsAPI.swift
 APIs/TyposquattingAPI.swift
 APIs/WHOISAPI.swift
@@ -45,6 +47,8 @@ Models/BulkGeolocationRequest.swift
 Models/BulkWhoisItem.swift
 Models/BulkWhoisRequest.swift
 Models/BulkWhoisResponse.swift
+Models/ContactDetail.swift
+Models/ContactDetailsResponse.swift
 Models/CountryMetadata.swift
 Models/Currency.swift
 Models/DatabaseFileStatus.swift
@@ -90,6 +94,14 @@ Models/ReverseDnsResponse.swift
 Models/ReverseWhoisResponse.swift
 Models/RiskCategory.swift
 Models/Route.swift
+Models/SignupFraudDomain.swift
+Models/SignupFraudDomainReputation.swift
+Models/SignupFraudDomainReputationPivotMatchesInner.swift
+Models/SignupFraudEmail.swift
+Models/SignupFraudIp.swift
+Models/SignupFraudReason.swift
+Models/SignupFraudRequest.swift
+Models/SignupFraudResponse.swift
 Models/SnapshotStatus.swift
 Models/SslAlternateNames.swift
 Models/SslAuthorityInfo.swift
@@ -136,6 +148,9 @@ docs/BulkGeolocationRequest.md
 docs/BulkWhoisItem.md
 docs/BulkWhoisRequest.md
 docs/BulkWhoisResponse.md
+docs/ContactDetail.md
+docs/ContactDetailsAPI.md
+docs/ContactDetailsResponse.md
 docs/CountryMetadata.md
 docs/Currency.md
 docs/DNSAPI.md
@@ -198,6 +213,15 @@ docs/ReverseWhoisResponse.md
 docs/RiskCategory.md
 docs/Route.md
 docs/SSLAPI.md
+docs/SignupFraudDetectionAPI.md
+docs/SignupFraudDomain.md
+docs/SignupFraudDomainReputation.md
+docs/SignupFraudDomainReputationPivotMatchesInner.md
+docs/SignupFraudEmail.md
+docs/SignupFraudIp.md
+docs/SignupFraudReason.md
+docs/SignupFraudRequest.md
+docs/SignupFraudResponse.md
 docs/SnapshotStatus.md
 docs/SslAlternateNames.md
 docs/SslAuthorityInfo.md
