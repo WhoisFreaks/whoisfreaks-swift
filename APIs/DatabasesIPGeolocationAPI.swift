@@ -67,10 +67,7 @@ open class DatabasesIPGeolocationAPI {
     /**
      IP to City Snapshot Status
      - GET /v3.3/status/snapshot/ip/city
-     - IP to City Snapshot Status. Returns the file/snapshot described by this operation.
-     - API Key:
-       - type: apiKey apiKey (QUERY)
-       - name: ApiKeyAuth
+     - Latest IP to city snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
      - returns: RequestBuilder<SnapshotStatus> 
      */
     open class func dbIpCityStatusWithRequestBuilder() -> RequestBuilder<SnapshotStatus> {
@@ -88,7 +85,7 @@ open class DatabasesIPGeolocationAPI {
 
         let localVariableRequestBuilder: RequestBuilder<SnapshotStatus>.Type = WhoisFreaksAPI.requestBuilderFactory.getBuilder()
 
-        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: false)
     }
 
     /**
@@ -146,10 +143,7 @@ open class DatabasesIPGeolocationAPI {
     /**
      IP to Country Snapshot Status
      - GET /v3.3/status/snapshot/ip/country
-     - IP to Country Snapshot Status. Returns the file/snapshot described by this operation.
-     - API Key:
-       - type: apiKey apiKey (QUERY)
-       - name: ApiKeyAuth
+     - Latest IP to country snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
      - returns: RequestBuilder<SnapshotStatus> 
      */
     open class func dbIpCountryStatusWithRequestBuilder() -> RequestBuilder<SnapshotStatus> {
@@ -167,6 +161,6 @@ open class DatabasesIPGeolocationAPI {
 
         let localVariableRequestBuilder: RequestBuilder<SnapshotStatus>.Type = WhoisFreaksAPI.requestBuilderFactory.getBuilder()
 
-        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: false)
     }
 }

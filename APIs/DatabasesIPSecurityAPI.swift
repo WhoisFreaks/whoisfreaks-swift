@@ -67,10 +67,7 @@ open class DatabasesIPSecurityAPI {
     /**
      IP Security Snapshot Status
      - GET /v3.3/status/snapshot/ip/security
-     - IP Security Snapshot Status. Returns the file/snapshot described by this operation.
-     - API Key:
-       - type: apiKey apiKey (QUERY)
-       - name: ApiKeyAuth
+     - Latest IP security snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
      - returns: RequestBuilder<SnapshotStatus> 
      */
     open class func dbIpSecurityStatusWithRequestBuilder() -> RequestBuilder<SnapshotStatus> {
@@ -88,6 +85,6 @@ open class DatabasesIPSecurityAPI {
 
         let localVariableRequestBuilder: RequestBuilder<SnapshotStatus>.Type = WhoisFreaksAPI.requestBuilderFactory.getBuilder()
 
-        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: false)
     }
 }

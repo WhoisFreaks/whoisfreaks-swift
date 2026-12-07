@@ -67,6 +67,8 @@ Name | Type | Description  | Notes
 
 Download a sample of the malware threat feed (CSV)
 
+Downloads a fixed sample of the malware threat feed. No API key and no date are needed.
+
 ### Example
 ```swift
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
@@ -95,7 +97,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[ApiKeyAuth](../README.md#ApiKeyAuth)
+No authorization required
 
 ### HTTP request headers
 
@@ -159,6 +161,8 @@ Name | Type | Description  | Notes
 
 Download a sample of the phishing threat feed (CSV)
 
+Downloads a fixed sample of the phishing threat feed. No API key and no date are needed.
+
 ### Example
 ```swift
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
@@ -187,7 +191,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[ApiKeyAuth](../README.md#ApiKeyAuth)
+No authorization required
 
 ### HTTP request headers
 
@@ -251,6 +255,8 @@ Name | Type | Description  | Notes
 
 Download a sample of the spam threat feed (CSV)
 
+Downloads a fixed sample of the spam threat feed. No API key and no date are needed.
+
 ### Example
 ```swift
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
@@ -279,7 +285,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[ApiKeyAuth](../README.md#ApiKeyAuth)
+No authorization required
 
 ### HTTP request headers
 

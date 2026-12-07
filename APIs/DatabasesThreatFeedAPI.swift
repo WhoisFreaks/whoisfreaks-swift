@@ -66,9 +66,7 @@ open class DatabasesThreatFeedAPI {
     /**
      Download a sample of the malware threat feed (CSV)
      - GET /v3.4/download/threat-feed/malware/sample
-     - API Key:
-       - type: apiKey apiKey (QUERY)
-       - name: ApiKeyAuth
+     - Downloads a fixed sample of the malware threat feed. No API key and no date are needed.
      - returns: RequestBuilder<URL> 
      */
     open class func downloadThreatFeedMalwareSampleWithRequestBuilder() -> RequestBuilder<URL> {
@@ -86,7 +84,7 @@ open class DatabasesThreatFeedAPI {
 
         let localVariableRequestBuilder: RequestBuilder<URL>.Type = WhoisFreaksAPI.requestBuilderFactory.getBuilder()
 
-        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: false)
     }
 
     /**
@@ -143,9 +141,7 @@ open class DatabasesThreatFeedAPI {
     /**
      Download a sample of the phishing threat feed (CSV)
      - GET /v3.4/download/threat-feed/phishing/sample
-     - API Key:
-       - type: apiKey apiKey (QUERY)
-       - name: ApiKeyAuth
+     - Downloads a fixed sample of the phishing threat feed. No API key and no date are needed.
      - returns: RequestBuilder<URL> 
      */
     open class func downloadThreatFeedPhishingSampleWithRequestBuilder() -> RequestBuilder<URL> {
@@ -163,7 +159,7 @@ open class DatabasesThreatFeedAPI {
 
         let localVariableRequestBuilder: RequestBuilder<URL>.Type = WhoisFreaksAPI.requestBuilderFactory.getBuilder()
 
-        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: false)
     }
 
     /**
@@ -220,9 +216,7 @@ open class DatabasesThreatFeedAPI {
     /**
      Download a sample of the spam threat feed (CSV)
      - GET /v3.4/download/threat-feed/spam/sample
-     - API Key:
-       - type: apiKey apiKey (QUERY)
-       - name: ApiKeyAuth
+     - Downloads a fixed sample of the spam threat feed. No API key and no date are needed.
      - returns: RequestBuilder<URL> 
      */
     open class func downloadThreatFeedSpamSampleWithRequestBuilder() -> RequestBuilder<URL> {
@@ -240,6 +234,6 @@ open class DatabasesThreatFeedAPI {
 
         let localVariableRequestBuilder: RequestBuilder<URL>.Type = WhoisFreaksAPI.requestBuilderFactory.getBuilder()
 
-        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: false)
     }
 }

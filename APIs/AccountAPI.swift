@@ -96,7 +96,7 @@ open class AccountAPI {
     /**
      Rotate API Key
      - GET /v1.0/api-key/rotate
-     - Rotate API Key. Returns the file/snapshot described by this operation.
+     - Replaces your API key with a new one. The old key keeps working for 7 more days, and the key cannot be rotated again until then.
      - API Key:
        - type: apiKey apiKey (QUERY)
        - name: ApiKeyAuth
