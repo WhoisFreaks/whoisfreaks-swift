@@ -127,6 +127,168 @@ open class DNSAPI {
     }
 
     /**
+     * enum for parameter sort
+     */
+    public enum Sort_dnsHistoricalV22: String, CaseIterable {
+        case asc = "asc"
+        case desc = "desc"
+    }
+
+    /**
+     * enum for parameter sortBy
+     */
+    public enum SortBy_dnsHistoricalV22: String, CaseIterable {
+        case firstseen = "firstSeen"
+        case lastseen = "lastSeen"
+    }
+
+    /**
+     * enum for parameter format
+     */
+    public enum Format_dnsHistoricalV22: String, CaseIterable {
+        case json = "json"
+        case xml = "xml"
+    }
+
+    /**
+     Historical DNS Lookup (v2.2)
+     
+     - parameter domainName: (query) Domain to look up. 
+     - parameter type: (query) Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. 
+     - parameter page: (query) Page of results to return. Defaults to 1. (optional, default to 1)
+     - parameter sort: (query) Sort direction. Omit to leave the results unsorted. (optional)
+     - parameter sortBy: (query) Field to sort on. Only applies when sort is given. (optional, default to .lastseen)
+     - parameter format: (query)  (optional, default to .json)
+     - returns: HistoricalDnsResponseV22
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func dnsHistoricalV22(domainName: String, type: String, page: Int? = nil, sort: Sort_dnsHistoricalV22? = nil, sortBy: SortBy_dnsHistoricalV22? = nil, format: Format_dnsHistoricalV22? = nil) async throws -> HistoricalDnsResponseV22 {
+        return try await dnsHistoricalV22WithRequestBuilder(domainName: domainName, type: type, page: page, sort: sort, sortBy: sortBy, format: format).execute().body
+    }
+
+    /**
+     Historical DNS Lookup (v2.2)
+     - GET /v2.2/dns/historical
+     - Same records as /v2.0/dns/historical, with two differences. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 2 credits per page (100 records/page).
+     - API Key:
+       - type: apiKey apiKey (QUERY)
+       - name: ApiKeyAuth
+     - parameter domainName: (query) Domain to look up. 
+     - parameter type: (query) Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. 
+     - parameter page: (query) Page of results to return. Defaults to 1. (optional, default to 1)
+     - parameter sort: (query) Sort direction. Omit to leave the results unsorted. (optional)
+     - parameter sortBy: (query) Field to sort on. Only applies when sort is given. (optional, default to .lastseen)
+     - parameter format: (query)  (optional, default to .json)
+     - returns: RequestBuilder<HistoricalDnsResponseV22> 
+     */
+    open class func dnsHistoricalV22WithRequestBuilder(domainName: String, type: String, page: Int? = nil, sort: Sort_dnsHistoricalV22? = nil, sortBy: SortBy_dnsHistoricalV22? = nil, format: Format_dnsHistoricalV22? = nil) -> RequestBuilder<HistoricalDnsResponseV22> {
+        let localVariablePath = "/v2.2/dns/historical"
+        let localVariableURLString = WhoisFreaksAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "domainName": (wrappedValue: domainName.encodeToJSON(), isExplode: true),
+            "type": (wrappedValue: type.encodeToJSON(), isExplode: true),
+            "page": (wrappedValue: page?.encodeToJSON(), isExplode: true),
+            "sort": (wrappedValue: sort?.encodeToJSON(), isExplode: true),
+            "sortBy": (wrappedValue: sortBy?.encodeToJSON(), isExplode: true),
+            "format": (wrappedValue: format?.encodeToJSON(), isExplode: true),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<HistoricalDnsResponseV22>.Type = WhoisFreaksAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
+     * enum for parameter sort
+     */
+    public enum Sort_dnsHistoricalV23: String, CaseIterable {
+        case asc = "asc"
+        case desc = "desc"
+    }
+
+    /**
+     * enum for parameter sortBy
+     */
+    public enum SortBy_dnsHistoricalV23: String, CaseIterable {
+        case firstseen = "firstSeen"
+        case lastseen = "lastSeen"
+    }
+
+    /**
+     * enum for parameter format
+     */
+    public enum Format_dnsHistoricalV23: String, CaseIterable {
+        case json = "json"
+        case xml = "xml"
+    }
+
+    /**
+     Historical DNS Lookup (v2.3)
+     
+     - parameter domainName: (query) Domain to look up. 
+     - parameter type: (query) Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. 
+     - parameter page: (query) Page of results to return. Defaults to 1. (optional, default to 1)
+     - parameter sort: (query) Sort direction. Omit to leave the results unsorted. (optional)
+     - parameter sortBy: (query) Field to sort on. Only applies when sort is given. (optional, default to .lastseen)
+     - parameter format: (query)  (optional, default to .json)
+     - returns: HistoricalDnsResponseV22
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func dnsHistoricalV23(domainName: String, type: String, page: Int? = nil, sort: Sort_dnsHistoricalV23? = nil, sortBy: SortBy_dnsHistoricalV23? = nil, format: Format_dnsHistoricalV23? = nil) async throws -> HistoricalDnsResponseV22 {
+        return try await dnsHistoricalV23WithRequestBuilder(domainName: domainName, type: type, page: page, sort: sort, sortBy: sortBy, format: format).execute().body
+    }
+
+    /**
+     Historical DNS Lookup (v2.3)
+     - GET /v2.3/dns/historical
+     - Same response as /v2.2/dns/historical. The difference is in error handling. Up to v2.2 a query that failed or ran past the server time limit still returned HTTP 200 with totalRecords 0, which was indistinguishable from a domain with no history. From v2.3 that case returns HTTP 408 instead. 2 credits per page (100 records/page).
+     - API Key:
+       - type: apiKey apiKey (QUERY)
+       - name: ApiKeyAuth
+     - parameter domainName: (query) Domain to look up. 
+     - parameter type: (query) Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. 
+     - parameter page: (query) Page of results to return. Defaults to 1. (optional, default to 1)
+     - parameter sort: (query) Sort direction. Omit to leave the results unsorted. (optional)
+     - parameter sortBy: (query) Field to sort on. Only applies when sort is given. (optional, default to .lastseen)
+     - parameter format: (query)  (optional, default to .json)
+     - returns: RequestBuilder<HistoricalDnsResponseV22> 
+     */
+    open class func dnsHistoricalV23WithRequestBuilder(domainName: String, type: String, page: Int? = nil, sort: Sort_dnsHistoricalV23? = nil, sortBy: SortBy_dnsHistoricalV23? = nil, format: Format_dnsHistoricalV23? = nil) -> RequestBuilder<HistoricalDnsResponseV22> {
+        let localVariablePath = "/v2.3/dns/historical"
+        let localVariableURLString = WhoisFreaksAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "domainName": (wrappedValue: domainName.encodeToJSON(), isExplode: true),
+            "type": (wrappedValue: type.encodeToJSON(), isExplode: true),
+            "page": (wrappedValue: page?.encodeToJSON(), isExplode: true),
+            "sort": (wrappedValue: sort?.encodeToJSON(), isExplode: true),
+            "sortBy": (wrappedValue: sortBy?.encodeToJSON(), isExplode: true),
+            "format": (wrappedValue: format?.encodeToJSON(), isExplode: true),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<HistoricalDnsResponseV22>.Type = WhoisFreaksAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
      * enum for parameter format
      */
     public enum Format_dnsLive: String, CaseIterable {
@@ -207,18 +369,27 @@ open class DNSAPI {
     }
 
     /**
+     * enum for parameter sort
+     */
+    public enum Sort_dnsReverse: String, CaseIterable {
+        case asc = "asc"
+        case desc = "desc"
+    }
+
+    /**
      Reverse DNS Lookup
      
      - parameter value: (query) IP, CIDR, or record value 
      - parameter type: (query)  
-     - parameter exact: (query)  (optional, default to true)
+     - parameter exact: (query) Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
      - parameter page: (query)  (optional, default to 1)
      - parameter format: (query)  (optional, default to .json)
+     - parameter sort: (query) Sort direction. Omit to leave the results unsorted. (optional)
      - returns: ReverseDnsResponse
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func dnsReverse(value: String, type: ModelType_dnsReverse, exact: Bool? = nil, page: Int? = nil, format: Format_dnsReverse? = nil) async throws -> ReverseDnsResponse {
-        return try await dnsReverseWithRequestBuilder(value: value, type: type, exact: exact, page: page, format: format).execute().body
+    open class func dnsReverse(value: String, type: ModelType_dnsReverse, exact: Bool? = nil, page: Int? = nil, format: Format_dnsReverse? = nil, sort: Sort_dnsReverse? = nil) async throws -> ReverseDnsResponse {
+        return try await dnsReverseWithRequestBuilder(value: value, type: type, exact: exact, page: page, format: format, sort: sort).execute().body
     }
 
     /**
@@ -230,12 +401,13 @@ open class DNSAPI {
        - name: ApiKeyAuth
      - parameter value: (query) IP, CIDR, or record value 
      - parameter type: (query)  
-     - parameter exact: (query)  (optional, default to true)
+     - parameter exact: (query) Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
      - parameter page: (query)  (optional, default to 1)
      - parameter format: (query)  (optional, default to .json)
+     - parameter sort: (query) Sort direction. Omit to leave the results unsorted. (optional)
      - returns: RequestBuilder<ReverseDnsResponse> 
      */
-    open class func dnsReverseWithRequestBuilder(value: String, type: ModelType_dnsReverse, exact: Bool? = nil, page: Int? = nil, format: Format_dnsReverse? = nil) -> RequestBuilder<ReverseDnsResponse> {
+    open class func dnsReverseWithRequestBuilder(value: String, type: ModelType_dnsReverse, exact: Bool? = nil, page: Int? = nil, format: Format_dnsReverse? = nil, sort: Sort_dnsReverse? = nil) -> RequestBuilder<ReverseDnsResponse> {
         let localVariablePath = "/v2.1/dns/reverse"
         let localVariableURLString = WhoisFreaksAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -247,6 +419,7 @@ open class DNSAPI {
             "exact": (wrappedValue: exact?.encodeToJSON(), isExplode: true),
             "page": (wrappedValue: page?.encodeToJSON(), isExplode: true),
             "format": (wrappedValue: format?.encodeToJSON(), isExplode: true),
+            "sort": (wrappedValue: sort?.encodeToJSON(), isExplode: true),
         ])
 
         let localVariableNillableHeaders: [String: Any?] = [
@@ -256,6 +429,200 @@ open class DNSAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<ReverseDnsResponse>.Type = WhoisFreaksAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
+     * enum for parameter type
+     */
+    public enum ModelType_dnsReverseV22: String, CaseIterable {
+        case a = "a"
+        case mx = "mx"
+        case cname = "cname"
+        case ns = "ns"
+        case aaaa = "aaaa"
+        case txt = "txt"
+        case soa = "soa"
+    }
+
+    /**
+     * enum for parameter sort
+     */
+    public enum Sort_dnsReverseV22: String, CaseIterable {
+        case asc = "asc"
+        case desc = "desc"
+    }
+
+    /**
+     * enum for parameter sortBy
+     */
+    public enum SortBy_dnsReverseV22: String, CaseIterable {
+        case firstseen = "firstSeen"
+        case lastseen = "lastSeen"
+    }
+
+    /**
+     * enum for parameter format
+     */
+    public enum Format_dnsReverseV22: String, CaseIterable {
+        case json = "json"
+        case xml = "xml"
+    }
+
+    /**
+     Reverse DNS Lookup (v2.2)
+     
+     - parameter value: (query) IP, CIDR, or record value 
+     - parameter type: (query) DNS record type to search by. 
+     - parameter exact: (query) Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
+     - parameter page: (query) Page of results to return. Defaults to 1. (optional, default to 1)
+     - parameter sort: (query) Sort direction. Omit to leave the results unsorted. (optional)
+     - parameter sortBy: (query) Field to sort on. Only applies when sort is given. (optional, default to .lastseen)
+     - parameter format: (query)  (optional, default to .json)
+     - returns: ReverseDnsResponseV22
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func dnsReverseV22(value: String, type: ModelType_dnsReverseV22, exact: Bool? = nil, page: Int? = nil, sort: Sort_dnsReverseV22? = nil, sortBy: SortBy_dnsReverseV22? = nil, format: Format_dnsReverseV22? = nil) async throws -> ReverseDnsResponseV22 {
+        return try await dnsReverseV22WithRequestBuilder(value: value, type: type, exact: exact, page: page, sort: sort, sortBy: sortBy, format: format).execute().body
+    }
+
+    /**
+     Reverse DNS Lookup (v2.2)
+     - GET /v2.2/dns/reverse
+     - Same search as /v2.1/dns/reverse. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 5 credits per page.
+     - API Key:
+       - type: apiKey apiKey (QUERY)
+       - name: ApiKeyAuth
+     - parameter value: (query) IP, CIDR, or record value 
+     - parameter type: (query) DNS record type to search by. 
+     - parameter exact: (query) Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
+     - parameter page: (query) Page of results to return. Defaults to 1. (optional, default to 1)
+     - parameter sort: (query) Sort direction. Omit to leave the results unsorted. (optional)
+     - parameter sortBy: (query) Field to sort on. Only applies when sort is given. (optional, default to .lastseen)
+     - parameter format: (query)  (optional, default to .json)
+     - returns: RequestBuilder<ReverseDnsResponseV22> 
+     */
+    open class func dnsReverseV22WithRequestBuilder(value: String, type: ModelType_dnsReverseV22, exact: Bool? = nil, page: Int? = nil, sort: Sort_dnsReverseV22? = nil, sortBy: SortBy_dnsReverseV22? = nil, format: Format_dnsReverseV22? = nil) -> RequestBuilder<ReverseDnsResponseV22> {
+        let localVariablePath = "/v2.2/dns/reverse"
+        let localVariableURLString = WhoisFreaksAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "value": (wrappedValue: value.encodeToJSON(), isExplode: true),
+            "type": (wrappedValue: type.encodeToJSON(), isExplode: true),
+            "exact": (wrappedValue: exact?.encodeToJSON(), isExplode: true),
+            "page": (wrappedValue: page?.encodeToJSON(), isExplode: true),
+            "sort": (wrappedValue: sort?.encodeToJSON(), isExplode: true),
+            "sortBy": (wrappedValue: sortBy?.encodeToJSON(), isExplode: true),
+            "format": (wrappedValue: format?.encodeToJSON(), isExplode: true),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ReverseDnsResponseV22>.Type = WhoisFreaksAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
+     * enum for parameter type
+     */
+    public enum ModelType_dnsReverseV23: String, CaseIterable {
+        case a = "a"
+        case mx = "mx"
+        case cname = "cname"
+        case ns = "ns"
+        case aaaa = "aaaa"
+        case txt = "txt"
+        case soa = "soa"
+    }
+
+    /**
+     * enum for parameter sort
+     */
+    public enum Sort_dnsReverseV23: String, CaseIterable {
+        case asc = "asc"
+        case desc = "desc"
+    }
+
+    /**
+     * enum for parameter sortBy
+     */
+    public enum SortBy_dnsReverseV23: String, CaseIterable {
+        case firstseen = "firstSeen"
+        case lastseen = "lastSeen"
+    }
+
+    /**
+     * enum for parameter format
+     */
+    public enum Format_dnsReverseV23: String, CaseIterable {
+        case json = "json"
+        case xml = "xml"
+    }
+
+    /**
+     Reverse DNS Lookup (v2.3)
+     
+     - parameter value: (query) IP, CIDR, or record value 
+     - parameter type: (query) DNS record type to search by. 
+     - parameter exact: (query) Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
+     - parameter page: (query) Page of results to return. Defaults to 1. (optional, default to 1)
+     - parameter sort: (query) Sort direction. Omit to leave the results unsorted. (optional)
+     - parameter sortBy: (query) Field to sort on. Only applies when sort is given. (optional, default to .lastseen)
+     - parameter format: (query)  (optional, default to .json)
+     - returns: ReverseDnsResponseV23
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func dnsReverseV23(value: String, type: ModelType_dnsReverseV23, exact: Bool? = nil, page: Int? = nil, sort: Sort_dnsReverseV23? = nil, sortBy: SortBy_dnsReverseV23? = nil, format: Format_dnsReverseV23? = nil) async throws -> ReverseDnsResponseV23 {
+        return try await dnsReverseV23WithRequestBuilder(value: value, type: type, exact: exact, page: page, sort: sort, sortBy: sortBy, format: format).execute().body
+    }
+
+    /**
+     Reverse DNS Lookup (v2.3)
+     - GET /v2.3/dns/reverse
+     - Same search as /v2.2/dns/reverse, with a bounded total. Counting every match of a broad search can take minutes, so from v2.3 the count stops at 10,000 and totalRecordsCapped reports whether it did. When totalRecordsCapped is true the real total is higher than totalRecords and totalPages is capped with it. Earlier versions still return the exact total. A query that runs past the server time limit returns HTTP 408. 5 credits per page.
+     - API Key:
+       - type: apiKey apiKey (QUERY)
+       - name: ApiKeyAuth
+     - parameter value: (query) IP, CIDR, or record value 
+     - parameter type: (query) DNS record type to search by. 
+     - parameter exact: (query) Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
+     - parameter page: (query) Page of results to return. Defaults to 1. (optional, default to 1)
+     - parameter sort: (query) Sort direction. Omit to leave the results unsorted. (optional)
+     - parameter sortBy: (query) Field to sort on. Only applies when sort is given. (optional, default to .lastseen)
+     - parameter format: (query)  (optional, default to .json)
+     - returns: RequestBuilder<ReverseDnsResponseV23> 
+     */
+    open class func dnsReverseV23WithRequestBuilder(value: String, type: ModelType_dnsReverseV23, exact: Bool? = nil, page: Int? = nil, sort: Sort_dnsReverseV23? = nil, sortBy: SortBy_dnsReverseV23? = nil, format: Format_dnsReverseV23? = nil) -> RequestBuilder<ReverseDnsResponseV23> {
+        let localVariablePath = "/v2.3/dns/reverse"
+        let localVariableURLString = WhoisFreaksAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "value": (wrappedValue: value.encodeToJSON(), isExplode: true),
+            "type": (wrappedValue: type.encodeToJSON(), isExplode: true),
+            "exact": (wrappedValue: exact?.encodeToJSON(), isExplode: true),
+            "page": (wrappedValue: page?.encodeToJSON(), isExplode: true),
+            "sort": (wrappedValue: sort?.encodeToJSON(), isExplode: true),
+            "sortBy": (wrappedValue: sortBy?.encodeToJSON(), isExplode: true),
+            "format": (wrappedValue: format?.encodeToJSON(), isExplode: true),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ReverseDnsResponseV23>.Type = WhoisFreaksAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
     }

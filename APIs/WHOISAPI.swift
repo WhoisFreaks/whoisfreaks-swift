@@ -179,39 +179,63 @@ open class WHOISAPI {
     }
 
     /**
-     Reverse WHOIS lookup by keyword
-     
-     - parameter keyword: (query) Keyword to search across WHOIS records 
-     - parameter page: (query) Page number (optional)
-     - parameter format: (query)  (optional)
-     - returns: ReverseWhoisResponse
+     * enum for parameter mode
      */
-    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func whoisReverse(keyword: String, page: Int? = nil, format: Format_whoisReverse? = nil) async throws -> ReverseWhoisResponse {
-        return try await whoisReverseWithRequestBuilder(keyword: keyword, page: page, format: format).execute().body
+    public enum Mode_whoisReverse: String, CaseIterable {
+        case _default = "default"
+        case mini = "mini"
     }
 
     /**
-     Reverse WHOIS lookup by keyword
+     Reverse WHOIS lookup by keyword, email, owner or company
+     
+     - parameter keyword: (query) Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)
+     - parameter page: (query) Page number (optional)
+     - parameter format: (query)  (optional)
+     - parameter email: (query) Email address in the WHOIS record, matched exactly or as a regex. (optional)
+     - parameter owner: (query) Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     - parameter company: (query) Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     - parameter mode: (query) default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant&#39;s name, email and company_name. (optional, default to ._default)
+     - parameter exact: (query) Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)
+     - returns: ReverseWhoisResponse
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func whoisReverse(keyword: String? = nil, page: Int? = nil, format: Format_whoisReverse? = nil, email: String? = nil, owner: String? = nil, company: String? = nil, mode: Mode_whoisReverse? = nil, exact: Bool? = nil) async throws -> ReverseWhoisResponse {
+        return try await whoisReverseWithRequestBuilder(keyword: keyword, page: page, format: format, email: email, owner: owner, company: company, mode: mode, exact: exact).execute().body
+    }
+
+    /**
+     Reverse WHOIS lookup by keyword, email, owner or company
      - GET /v2.0/whois/reverse
+     - Find every domain whose WHOIS record carries a keyword, email, owner name or company. Pass exactly one of keyword, email, owner or company. Results are paginated 100 domains per page.
      - API Key:
        - type: apiKey apiKey (QUERY)
        - name: ApiKeyAuth
-     - parameter keyword: (query) Keyword to search across WHOIS records 
+     - parameter keyword: (query) Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)
      - parameter page: (query) Page number (optional)
      - parameter format: (query)  (optional)
+     - parameter email: (query) Email address in the WHOIS record, matched exactly or as a regex. (optional)
+     - parameter owner: (query) Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     - parameter company: (query) Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     - parameter mode: (query) default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant&#39;s name, email and company_name. (optional, default to ._default)
+     - parameter exact: (query) Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)
      - returns: RequestBuilder<ReverseWhoisResponse> 
      */
-    open class func whoisReverseWithRequestBuilder(keyword: String, page: Int? = nil, format: Format_whoisReverse? = nil) -> RequestBuilder<ReverseWhoisResponse> {
+    open class func whoisReverseWithRequestBuilder(keyword: String? = nil, page: Int? = nil, format: Format_whoisReverse? = nil, email: String? = nil, owner: String? = nil, company: String? = nil, mode: Mode_whoisReverse? = nil, exact: Bool? = nil) -> RequestBuilder<ReverseWhoisResponse> {
         let localVariablePath = "/v2.0/whois/reverse"
         let localVariableURLString = WhoisFreaksAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
-            "keyword": (wrappedValue: keyword.encodeToJSON(), isExplode: true),
+            "keyword": (wrappedValue: keyword?.encodeToJSON(), isExplode: true),
             "page": (wrappedValue: page?.encodeToJSON(), isExplode: true),
             "format": (wrappedValue: format?.encodeToJSON(), isExplode: true),
+            "email": (wrappedValue: email?.encodeToJSON(), isExplode: true),
+            "owner": (wrappedValue: owner?.encodeToJSON(), isExplode: true),
+            "company": (wrappedValue: company?.encodeToJSON(), isExplode: true),
+            "mode": (wrappedValue: mode?.encodeToJSON(), isExplode: true),
+            "exact": (wrappedValue: exact?.encodeToJSON(), isExplode: true),
         ])
 
         let localVariableNillableHeaders: [String: Any?] = [

@@ -52,6 +52,45 @@ open class IPReputationAPI {
     }
 
     /**
+     Bulk IP Reputation (v2.0)
+     
+     - parameter bulkIpReputationV2Request: (body)  
+     - returns: [IpReputationResponse]
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func bulkIpReputationV2(bulkIpReputationV2Request: BulkIpReputationV2Request) async throws -> [IpReputationResponse] {
+        return try await bulkIpReputationV2WithRequestBuilder(bulkIpReputationV2Request: bulkIpReputationV2Request).execute().body
+    }
+
+    /**
+     Bulk IP Reputation (v2.0)
+     - POST /v2.0/security
+     - Up to 100 IPs, returning the same entry as GET /v2.0/security for each one. An invalid IP returns an error object for that entry only; the rest are still returned. 1 credit per IP.
+     - API Key:
+       - type: apiKey apiKey (QUERY)
+       - name: ApiKeyAuth
+     - parameter bulkIpReputationV2Request: (body)  
+     - returns: RequestBuilder<[IpReputationResponse]> 
+     */
+    open class func bulkIpReputationV2WithRequestBuilder(bulkIpReputationV2Request: BulkIpReputationV2Request) -> RequestBuilder<[IpReputationResponse]> {
+        let localVariablePath = "/v2.0/security"
+        let localVariableURLString = WhoisFreaksAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: bulkIpReputationV2Request)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<[IpReputationResponse]>.Type = WhoisFreaksAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
      IP Reputation Lookup
      
      - parameter ip: (query)  
@@ -74,6 +113,48 @@ open class IPReputationAPI {
      */
     open class func ipReputationWithRequestBuilder(ip: String) -> RequestBuilder<IpReputationResponse> {
         let localVariablePath = "/v1.0/security"
+        let localVariableURLString = WhoisFreaksAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "ip": (wrappedValue: ip.encodeToJSON(), isExplode: true),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<IpReputationResponse>.Type = WhoisFreaksAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
+     IP Reputation Lookup (v2.0)
+     
+     - parameter ip: (query) IP address to look up. 
+     - returns: IpReputationResponse
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func ipReputationV2(ip: String) async throws -> IpReputationResponse {
+        return try await ipReputationV2WithRequestBuilder(ip: ip).execute().body
+    }
+
+    /**
+     IP Reputation Lookup (v2.0)
+     - GET /v2.0/security
+     - Same lookup as /v1.0/security on a restructured response. The ASN block moves to the top level as asn, network gains the announced route prefix with the anycast and CDN flags, and the security block uses the newer field names with the added VPN, relay, residential proxy, bot and corporate gateway signals. Note that asn_name, allocation_status, num_of_ipv4_routes, num_of_ipv6_routes and network.company are only in v1.0. 1 credit.
+     - API Key:
+       - type: apiKey apiKey (QUERY)
+       - name: ApiKeyAuth
+     - parameter ip: (query) IP address to look up. 
+     - returns: RequestBuilder<IpReputationResponse> 
+     */
+    open class func ipReputationV2WithRequestBuilder(ip: String) -> RequestBuilder<IpReputationResponse> {
+        let localVariablePath = "/v2.0/security"
         let localVariableURLString = WhoisFreaksAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 

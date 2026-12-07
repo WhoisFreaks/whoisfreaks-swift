@@ -58,7 +58,7 @@ A live WHOIS lookup returns structured JSON like this (trimmed):
 Swift Package Manager, in `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/WhoisFreaks/whoisfreaks-swift.git", from: "0.25.1")
+.package(url: "https://github.com/WhoisFreaks/whoisfreaks-swift.git", from: "0.26.0")
 ```
 
 Or in Xcode: File > Add Package Dependencies, then paste the repository URL.
@@ -241,6 +241,8 @@ All URIs are relative to `https://api.whoisfreaks.com`, except the database endp
 WHOIS, DNS, subdomain, IP, newly registered, expiring and dropped domain databases, plus the phishing, malware and spam threat feeds, are available through the `Databases*` classes. See the [full method list](docs/) for every download and status endpoint.
 
 Database downloads and `databaseFileStatus` go to `https://files.whoisfreaks.com` unless you change `WhoisFreaksAPI.basePath`, in which case every request goes there.
+
+A download returns once the whole file is in memory. For very large database files, fetch the download URL with `URLSession.shared.download(from:)`, which saves to disk as it arrives.
 
 ## Requirements
 

@@ -4,8 +4,65 @@ All URIs are relative to *https://api.whoisfreaks.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**subdomainTyposquatting**](TyposquattingAPI.md#subdomaintyposquatting) | **GET** /v3.0/subdomains/typos | Subdomain Typosquatting Lookup
 [**typosquatting**](TyposquattingAPI.md#typosquatting) | **GET** /v3.0/domain/typos | Typosquatting Lookup
 
+
+# **subdomainTyposquatting**
+```swift
+    open class func subdomainTyposquatting(keyword: String? = nil, pattern: String? = nil, pageToken: String? = nil, fetchSize: Int? = nil, completion: @escaping (_ data: TyposquatSubdomainsResponse?, _ error: Error?) -> Void)
+```
+
+Subdomain Typosquatting Lookup
+
+Find subdomains that carry a typo variant of a brand as one of their labels, such as login.paypa1.example.com. Phishing pages often hide the brand in the subdomain of an unrelated domain, so these hosts never show up in a domain typosquatting search. Pass either keyword or pattern, not both. 5 credits per page.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import WhoisFreaks
+
+let keyword = "keyword_example" // String | Brand or label to find typo variants for. 3 to 63 characters, letters, digits and hyphens, a single label with no dots, and it cannot start or end with a hyphen. (optional)
+let pattern = "pattern_example" // String | Wildcard search string, where '*' matches any characters and '?' matches one. At most 2 wildcards, at least 5 characters besides the wildcards, and no more than 63 characters in total. (optional)
+let pageToken = "pageToken_example" // String | Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern. (optional)
+let fetchSize = 987 // Int | Subdomains per page. 100 when the parameter is left out, and values above 10000 are capped at 10000. (optional) (default to 100)
+
+// Subdomain Typosquatting Lookup
+TyposquattingAPI.subdomainTyposquatting(keyword: keyword, pattern: pattern, pageToken: pageToken, fetchSize: fetchSize) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **keyword** | **String** | Brand or label to find typo variants for. 3 to 63 characters, letters, digits and hyphens, a single label with no dots, and it cannot start or end with a hyphen. | [optional] 
+ **pattern** | **String** | Wildcard search string, where &#39;*&#39; matches any characters and &#39;?&#39; matches one. At most 2 wildcards, at least 5 characters besides the wildcards, and no more than 63 characters in total. | [optional] 
+ **pageToken** | **String** | Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern. | [optional] 
+ **fetchSize** | **Int** | Subdomains per page. 100 when the parameter is left out, and values above 10000 are capped at 10000. | [optional] [default to 100]
+
+### Return type
+
+[**TyposquatSubdomainsResponse**](TyposquatSubdomainsResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **typosquatting**
 ```swift

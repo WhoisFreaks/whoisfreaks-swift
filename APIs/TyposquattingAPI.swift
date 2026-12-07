@@ -13,6 +13,57 @@ import AnyCodable
 open class TyposquattingAPI {
 
     /**
+     Subdomain Typosquatting Lookup
+     
+     - parameter keyword: (query) Brand or label to find typo variants for. 3 to 63 characters, letters, digits and hyphens, a single label with no dots, and it cannot start or end with a hyphen. (optional)
+     - parameter pattern: (query) Wildcard search string, where &#39;*&#39; matches any characters and &#39;?&#39; matches one. At most 2 wildcards, at least 5 characters besides the wildcards, and no more than 63 characters in total. (optional)
+     - parameter pageToken: (query) Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern. (optional)
+     - parameter fetchSize: (query) Subdomains per page. 100 when the parameter is left out, and values above 10000 are capped at 10000. (optional, default to 100)
+     - returns: TyposquatSubdomainsResponse
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func subdomainTyposquatting(keyword: String? = nil, pattern: String? = nil, pageToken: String? = nil, fetchSize: Int? = nil) async throws -> TyposquatSubdomainsResponse {
+        return try await subdomainTyposquattingWithRequestBuilder(keyword: keyword, pattern: pattern, pageToken: pageToken, fetchSize: fetchSize).execute().body
+    }
+
+    /**
+     Subdomain Typosquatting Lookup
+     - GET /v3.0/subdomains/typos
+     - Find subdomains that carry a typo variant of a brand as one of their labels, such as login.paypa1.example.com. Phishing pages often hide the brand in the subdomain of an unrelated domain, so these hosts never show up in a domain typosquatting search. Pass either keyword or pattern, not both. 5 credits per page.
+     - API Key:
+       - type: apiKey apiKey (QUERY)
+       - name: ApiKeyAuth
+     - parameter keyword: (query) Brand or label to find typo variants for. 3 to 63 characters, letters, digits and hyphens, a single label with no dots, and it cannot start or end with a hyphen. (optional)
+     - parameter pattern: (query) Wildcard search string, where &#39;*&#39; matches any characters and &#39;?&#39; matches one. At most 2 wildcards, at least 5 characters besides the wildcards, and no more than 63 characters in total. (optional)
+     - parameter pageToken: (query) Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern. (optional)
+     - parameter fetchSize: (query) Subdomains per page. 100 when the parameter is left out, and values above 10000 are capped at 10000. (optional, default to 100)
+     - returns: RequestBuilder<TyposquatSubdomainsResponse> 
+     */
+    open class func subdomainTyposquattingWithRequestBuilder(keyword: String? = nil, pattern: String? = nil, pageToken: String? = nil, fetchSize: Int? = nil) -> RequestBuilder<TyposquatSubdomainsResponse> {
+        let localVariablePath = "/v3.0/subdomains/typos"
+        let localVariableURLString = WhoisFreaksAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "keyword": (wrappedValue: keyword?.encodeToJSON(), isExplode: true),
+            "pattern": (wrappedValue: pattern?.encodeToJSON(), isExplode: true),
+            "pageToken": (wrappedValue: pageToken?.encodeToJSON(), isExplode: true),
+            "fetch_size": (wrappedValue: fetchSize?.encodeToJSON(), isExplode: true),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<TyposquatSubdomainsResponse>.Type = WhoisFreaksAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
      Typosquatting Lookup
      
      - parameter keyword: (query)  (optional)

@@ -14,6 +14,7 @@ APIs/DatabasesIPGeolocationAPI.swift
 APIs/DatabasesIPSecurityAPI.swift
 APIs/DatabasesIPWHOISAPI.swift
 APIs/DatabasesNewlyRegisteredAPI.swift
+APIs/DatabasesStreamingAPI.swift
 APIs/DatabasesSubdomainsAPI.swift
 APIs/DatabasesThreatFeedAPI.swift
 APIs/DatabasesWHOISAPI.swift
@@ -44,6 +45,7 @@ Models/BulkDnsResponse.swift
 Models/BulkDomainAvailabilityRequest.swift
 Models/BulkDomainAvailabilityResponse.swift
 Models/BulkGeolocationRequest.swift
+Models/BulkIpReputationV2Request.swift
 Models/BulkWhoisItem.swift
 Models/BulkWhoisRequest.swift
 Models/BulkWhoisResponse.swift
@@ -57,6 +59,7 @@ Models/DateRangeStatus.swift
 Models/DgaFeatures.swift
 Models/DgaScore.swift
 Models/DnsBulkRequest.swift
+Models/DnsEntryV22.swift
 Models/DnsRecord.swift
 Models/DnsResponse.swift
 Models/DomainAvailabilityItem.swift
@@ -70,6 +73,7 @@ Models/GeoCompany.swift
 Models/GeoNetwork.swift
 Models/GeolocationResponse.swift
 Models/HistoricalDnsResponse.swift
+Models/HistoricalDnsResponseV22.swift
 Models/InetNum.swift
 Models/IpLocation.swift
 Models/IpReputationResponse.swift
@@ -91,6 +95,8 @@ Models/ReputationSignal.swift
 Models/ReputationSignals.swift
 Models/ResellerContact.swift
 Models/ReverseDnsResponse.swift
+Models/ReverseDnsResponseV22.swift
+Models/ReverseDnsResponseV23.swift
 Models/ReverseWhoisResponse.swift
 Models/RiskCategory.swift
 Models/Route.swift
@@ -116,6 +122,8 @@ Models/SubdomainsResponse.swift
 Models/ThreatFeedStatus.swift
 Models/ThreatSource.swift
 Models/TrustSignals.swift
+Models/TyposquatSubdomain.swift
+Models/TyposquatSubdomainsResponse.swift
 Models/TyposquattingDomain.swift
 Models/TyposquattingResponse.swift
 Models/UpdateFrequencies.swift
@@ -145,6 +153,7 @@ docs/BulkDnsResponse.md
 docs/BulkDomainAvailabilityRequest.md
 docs/BulkDomainAvailabilityResponse.md
 docs/BulkGeolocationRequest.md
+docs/BulkIpReputationV2Request.md
 docs/BulkWhoisItem.md
 docs/BulkWhoisRequest.md
 docs/BulkWhoisResponse.md
@@ -163,6 +172,7 @@ docs/DatabasesIPGeolocationAPI.md
 docs/DatabasesIPSecurityAPI.md
 docs/DatabasesIPWHOISAPI.md
 docs/DatabasesNewlyRegisteredAPI.md
+docs/DatabasesStreamingAPI.md
 docs/DatabasesSubdomainsAPI.md
 docs/DatabasesThreatFeedAPI.md
 docs/DatabasesWHOISAPI.md
@@ -170,6 +180,7 @@ docs/DateRangeStatus.md
 docs/DgaFeatures.md
 docs/DgaScore.md
 docs/DnsBulkRequest.md
+docs/DnsEntryV22.md
 docs/DnsRecord.md
 docs/DnsResponse.md
 docs/DomainAvailabilityAPI.md
@@ -186,6 +197,7 @@ docs/GeoNetwork.md
 docs/GeolocationAPI.md
 docs/GeolocationResponse.md
 docs/HistoricalDnsResponse.md
+docs/HistoricalDnsResponseV22.md
 docs/IPReputationAPI.md
 docs/IPWHOISAPI.md
 docs/InetNum.md
@@ -209,6 +221,8 @@ docs/ReputationSignal.md
 docs/ReputationSignals.md
 docs/ResellerContact.md
 docs/ReverseDnsResponse.md
+docs/ReverseDnsResponseV22.md
+docs/ReverseDnsResponseV23.md
 docs/ReverseWhoisResponse.md
 docs/RiskCategory.md
 docs/Route.md
@@ -237,6 +251,8 @@ docs/SubdomainsResponse.md
 docs/ThreatFeedStatus.md
 docs/ThreatSource.md
 docs/TrustSignals.md
+docs/TyposquatSubdomain.md
+docs/TyposquatSubdomainsResponse.md
 docs/TyposquattingAPI.md
 docs/TyposquattingDomain.md
 docs/TyposquattingResponse.md
