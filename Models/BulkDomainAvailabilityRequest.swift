@@ -10,7 +10,7 @@ import Foundation
 import AnyCodable
 #endif
 
-/** Request body for POST /v2.0/domain/availability. Use domainNames OR tld. */
+/** Request body for POST /v2.0 and /v3.0/domain/availability. Use domainNames OR tld. */
 public struct BulkDomainAvailabilityRequest: Codable, JSONEncodable, Hashable {
 
     public static let domainNamesRule = ArrayRule(minItems: nil, maxItems: 100, uniqueItems: false)

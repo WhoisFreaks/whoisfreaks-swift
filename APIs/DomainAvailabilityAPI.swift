@@ -70,6 +70,61 @@ open class DomainAvailabilityAPI {
     /**
      * enum for parameter format
      */
+    public enum Format_bulkDomainAvailabilityV3: String, CaseIterable {
+        case json = "json"
+        case xml = "xml"
+    }
+
+    /**
+     Bulk Domain Availability Check with Lifecycle Stage (v3.0)
+     
+     - parameter bulkDomainAvailabilityRequest: (body)  
+     - parameter domain: (query) Required for TLD-mode bulk check (base domain). (optional)
+     - parameter format: (query)  (optional, default to .json)
+     - returns: BulkDomainAvailabilityResponseV3
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func bulkDomainAvailabilityV3(bulkDomainAvailabilityRequest: BulkDomainAvailabilityRequest, domain: String? = nil, format: Format_bulkDomainAvailabilityV3? = nil) async throws -> BulkDomainAvailabilityResponseV3 {
+        return try await bulkDomainAvailabilityV3WithRequestBuilder(bulkDomainAvailabilityRequest: bulkDomainAvailabilityRequest, domain: domain, format: format).execute().body
+    }
+
+    /**
+     Bulk Domain Availability Check with Lifecycle Stage (v3.0)
+     - POST /v3.0/domain/availability
+     - Two bulk modes. Mode 1: POST domainNames array. Mode 2: POST tld array plus domain query param. Max 100 domains per request. Same request as v2.0; each UNAVAILABLE domain also returns lifecycle_stage, expiry_date and domain_status. 1 credit per domain checked.
+     - API Key:
+       - type: apiKey apiKey (QUERY)
+       - name: ApiKeyAuth
+     - parameter bulkDomainAvailabilityRequest: (body)  
+     - parameter domain: (query) Required for TLD-mode bulk check (base domain). (optional)
+     - parameter format: (query)  (optional, default to .json)
+     - returns: RequestBuilder<BulkDomainAvailabilityResponseV3> 
+     */
+    open class func bulkDomainAvailabilityV3WithRequestBuilder(bulkDomainAvailabilityRequest: BulkDomainAvailabilityRequest, domain: String? = nil, format: Format_bulkDomainAvailabilityV3? = nil) -> RequestBuilder<BulkDomainAvailabilityResponseV3> {
+        let localVariablePath = "/v3.0/domain/availability"
+        let localVariableURLString = WhoisFreaksAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: bulkDomainAvailabilityRequest)
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "domain": (wrappedValue: domain?.encodeToJSON(), isExplode: true),
+            "format": (wrappedValue: format?.encodeToJSON(), isExplode: true),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<BulkDomainAvailabilityResponseV3>.Type = WhoisFreaksAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
+     * enum for parameter format
+     */
     public enum Format_domainAvailabilityV2: String, CaseIterable {
         case json = "json"
         case xml = "xml"
@@ -122,6 +177,65 @@ open class DomainAvailabilityAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<DomainAvailabilityResponse>.Type = WhoisFreaksAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
+     * enum for parameter format
+     */
+    public enum Format_domainAvailabilityV3: String, CaseIterable {
+        case json = "json"
+        case xml = "xml"
+    }
+
+    /**
+     Domain Availability Check with Lifecycle Stage (v3.0)
+     
+     - parameter domain: (query) The domain name to check 
+     - parameter sug: (query) Whether to return TLD suggestions alongside the queried domain. (optional, default to false)
+     - parameter count: (query) Number of TLD suggestions to return when sug&#x3D;true, from 5 to 100. A value below 5 is treated as 5. (optional, default to 5)
+     - parameter format: (query)  (optional, default to .json)
+     - returns: DomainAvailabilityResponseV3
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func domainAvailabilityV3(domain: String, sug: Bool? = nil, count: Int? = nil, format: Format_domainAvailabilityV3? = nil) async throws -> DomainAvailabilityResponseV3 {
+        return try await domainAvailabilityV3WithRequestBuilder(domain: domain, sug: sug, count: count, format: format).execute().body
+    }
+
+    /**
+     Domain Availability Check with Lifecycle Stage (v3.0)
+     - GET /v3.0/domain/availability
+     - Check availability of a single domain and optionally get suggestions across multiple TLDs. Same request as v2.0; for each UNAVAILABLE domain v3.0 also returns lifecycle_stage, expiry_date and domain_status from the live WHOIS lookup, at the same credit cost. 1 credit per domain checked. sug=false checks only the queried domain; sug=true returns up to `count` (max 100) TLD suggestions.
+     - API Key:
+       - type: apiKey apiKey (QUERY)
+       - name: ApiKeyAuth
+     - parameter domain: (query) The domain name to check 
+     - parameter sug: (query) Whether to return TLD suggestions alongside the queried domain. (optional, default to false)
+     - parameter count: (query) Number of TLD suggestions to return when sug&#x3D;true, from 5 to 100. A value below 5 is treated as 5. (optional, default to 5)
+     - parameter format: (query)  (optional, default to .json)
+     - returns: RequestBuilder<DomainAvailabilityResponseV3> 
+     */
+    open class func domainAvailabilityV3WithRequestBuilder(domain: String, sug: Bool? = nil, count: Int? = nil, format: Format_domainAvailabilityV3? = nil) -> RequestBuilder<DomainAvailabilityResponseV3> {
+        let localVariablePath = "/v3.0/domain/availability"
+        let localVariableURLString = WhoisFreaksAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "domain": (wrappedValue: domain.encodeToJSON(), isExplode: true),
+            "sug": (wrappedValue: sug?.encodeToJSON(), isExplode: true),
+            "count": (wrappedValue: count?.encodeToJSON(), isExplode: true),
+            "format": (wrappedValue: format?.encodeToJSON(), isExplode: true),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<DomainAvailabilityResponseV3>.Type = WhoisFreaksAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
     }

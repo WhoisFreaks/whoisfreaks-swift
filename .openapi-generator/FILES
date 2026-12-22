@@ -44,6 +44,7 @@ Models/AsnWhoisResponse.swift
 Models/BulkDnsResponse.swift
 Models/BulkDomainAvailabilityRequest.swift
 Models/BulkDomainAvailabilityResponse.swift
+Models/BulkDomainAvailabilityResponseV3.swift
 Models/BulkGeolocationRequest.swift
 Models/BulkIpReputationV2Request.swift
 Models/BulkWhoisItem.swift
@@ -64,7 +65,9 @@ Models/DnsEntryV22.swift
 Models/DnsRecord.swift
 Models/DnsResponse.swift
 Models/DomainAvailabilityItem.swift
+Models/DomainAvailabilityItemV3.swift
 Models/DomainAvailabilityResponse.swift
+Models/DomainAvailabilityResponseV3.swift
 Models/DomainReputationInput.swift
 Models/DomainReputationResponse.swift
 Models/EligibilityInfo.swift
@@ -160,6 +163,7 @@ docs/AsnWhoisResponse.md
 docs/BulkDnsResponse.md
 docs/BulkDomainAvailabilityRequest.md
 docs/BulkDomainAvailabilityResponse.md
+docs/BulkDomainAvailabilityResponseV3.md
 docs/BulkGeolocationRequest.md
 docs/BulkIpReputationV2Request.md
 docs/BulkWhoisItem.md
@@ -194,7 +198,9 @@ docs/DnsRecord.md
 docs/DnsResponse.md
 docs/DomainAvailabilityAPI.md
 docs/DomainAvailabilityItem.md
+docs/DomainAvailabilityItemV3.md
 docs/DomainAvailabilityResponse.md
+docs/DomainAvailabilityResponseV3.md
 docs/DomainReputationAPI.md
 docs/DomainReputationInput.md
 docs/DomainReputationResponse.md
