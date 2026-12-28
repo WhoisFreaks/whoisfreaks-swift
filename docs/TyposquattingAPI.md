@@ -66,7 +66,7 @@ Name | Type | Description  | Notes
 
 # **typosquatting**
 ```swift
-    open class func typosquatting(keyword: String? = nil, pattern: String? = nil, pageToken: String? = nil, completion: @escaping (_ data: TyposquattingResponse?, _ error: Error?) -> Void)
+    open class func typosquatting(keyword: String? = nil, pattern: String? = nil, pageToken: String? = nil, includeCombos: Bool? = nil, completion: @escaping (_ data: TyposquattingResponse?, _ error: Error?) -> Void)
 ```
 
 Typosquatting Lookup
@@ -81,9 +81,10 @@ import WhoisFreaks
 let keyword = "keyword_example" // String |  (optional)
 let pattern = "pattern_example" // String |  (optional)
 let pageToken = "pageToken_example" // String |  (optional)
+let includeCombos = true // Bool | Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. (optional) (default to false)
 
 // Typosquatting Lookup
-TyposquattingAPI.typosquatting(keyword: keyword, pattern: pattern, pageToken: pageToken) { (response, error) in
+TyposquattingAPI.typosquatting(keyword: keyword, pattern: pattern, pageToken: pageToken, includeCombos: includeCombos) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -102,6 +103,7 @@ Name | Type | Description  | Notes
  **keyword** | **String** |  | [optional] 
  **pattern** | **String** |  | [optional] 
  **pageToken** | **String** |  | [optional] 
+ **includeCombos** | **Bool** | Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. | [optional] [default to false]
 
 ### Return type
 

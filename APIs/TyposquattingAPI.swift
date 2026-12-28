@@ -69,11 +69,12 @@ open class TyposquattingAPI {
      - parameter keyword: (query)  (optional)
      - parameter pattern: (query)  (optional)
      - parameter pageToken: (query)  (optional)
+     - parameter includeCombos: (query) Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. (optional, default to false)
      - returns: TyposquattingResponse
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func typosquatting(keyword: String? = nil, pattern: String? = nil, pageToken: String? = nil) async throws -> TyposquattingResponse {
-        return try await typosquattingWithRequestBuilder(keyword: keyword, pattern: pattern, pageToken: pageToken).execute().body
+    open class func typosquatting(keyword: String? = nil, pattern: String? = nil, pageToken: String? = nil, includeCombos: Bool? = nil) async throws -> TyposquattingResponse {
+        return try await typosquattingWithRequestBuilder(keyword: keyword, pattern: pattern, pageToken: pageToken, includeCombos: includeCombos).execute().body
     }
 
     /**
@@ -86,9 +87,10 @@ open class TyposquattingAPI {
      - parameter keyword: (query)  (optional)
      - parameter pattern: (query)  (optional)
      - parameter pageToken: (query)  (optional)
+     - parameter includeCombos: (query) Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. (optional, default to false)
      - returns: RequestBuilder<TyposquattingResponse> 
      */
-    open class func typosquattingWithRequestBuilder(keyword: String? = nil, pattern: String? = nil, pageToken: String? = nil) -> RequestBuilder<TyposquattingResponse> {
+    open class func typosquattingWithRequestBuilder(keyword: String? = nil, pattern: String? = nil, pageToken: String? = nil, includeCombos: Bool? = nil) -> RequestBuilder<TyposquattingResponse> {
         let localVariablePath = "/v3.0/domain/typos"
         let localVariableURLString = WhoisFreaksAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -98,6 +100,7 @@ open class TyposquattingAPI {
             "keyword": (wrappedValue: keyword?.encodeToJSON(), isExplode: true),
             "pattern": (wrappedValue: pattern?.encodeToJSON(), isExplode: true),
             "pageToken": (wrappedValue: pageToken?.encodeToJSON(), isExplode: true),
+            "includeCombos": (wrappedValue: includeCombos?.encodeToJSON(), isExplode: true),
         ])
 
         let localVariableNillableHeaders: [String: Any?] = [
