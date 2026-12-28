@@ -26,11 +26,13 @@ open class DNSAPI {
      - parameter type: (query)  
      - parameter dnsBulkRequest: (body)  
      - parameter format: (query)  (optional, default to .json)
+     - parameter cnameDepth: (query) How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set isAuthoritative&#x3D;true to leave them out. Note the spelling: the single lookup endpoint names this cnameDepth. (optional, default to 0)
+     - parameter isAuthoritative: (query) Set true to read the records from each zone&#39;s own nameservers instead of a recursive resolver, so every TTL is the zone&#39;s full value rather than what is left of a cached copy. A name that is an alias into another zone then returns its CNAME and no address; pass cname_depth to follow it. Answers read this way are not added to the DNS history database. (optional, default to false)
      - returns: BulkDnsResponse
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func dnsBulk(type: String, dnsBulkRequest: DnsBulkRequest, format: Format_dnsBulk? = nil) async throws -> BulkDnsResponse {
-        return try await dnsBulkWithRequestBuilder(type: type, dnsBulkRequest: dnsBulkRequest, format: format).execute().body
+    open class func dnsBulk(type: String, dnsBulkRequest: DnsBulkRequest, format: Format_dnsBulk? = nil, cnameDepth: Int? = nil, isAuthoritative: Bool? = nil) async throws -> BulkDnsResponse {
+        return try await dnsBulkWithRequestBuilder(type: type, dnsBulkRequest: dnsBulkRequest, format: format, cnameDepth: cnameDepth, isAuthoritative: isAuthoritative).execute().body
     }
 
     /**
@@ -43,9 +45,11 @@ open class DNSAPI {
      - parameter type: (query)  
      - parameter dnsBulkRequest: (body)  
      - parameter format: (query)  (optional, default to .json)
+     - parameter cnameDepth: (query) How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set isAuthoritative&#x3D;true to leave them out. Note the spelling: the single lookup endpoint names this cnameDepth. (optional, default to 0)
+     - parameter isAuthoritative: (query) Set true to read the records from each zone&#39;s own nameservers instead of a recursive resolver, so every TTL is the zone&#39;s full value rather than what is left of a cached copy. A name that is an alias into another zone then returns its CNAME and no address; pass cname_depth to follow it. Answers read this way are not added to the DNS history database. (optional, default to false)
      - returns: RequestBuilder<BulkDnsResponse> 
      */
-    open class func dnsBulkWithRequestBuilder(type: String, dnsBulkRequest: DnsBulkRequest, format: Format_dnsBulk? = nil) -> RequestBuilder<BulkDnsResponse> {
+    open class func dnsBulkWithRequestBuilder(type: String, dnsBulkRequest: DnsBulkRequest, format: Format_dnsBulk? = nil, cnameDepth: Int? = nil, isAuthoritative: Bool? = nil) -> RequestBuilder<BulkDnsResponse> {
         let localVariablePath = "/v2.0/dns/bulk/live"
         let localVariableURLString = WhoisFreaksAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: dnsBulkRequest)
@@ -54,6 +58,8 @@ open class DNSAPI {
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "type": (wrappedValue: type.encodeToJSON(), isExplode: true),
             "format": (wrappedValue: format?.encodeToJSON(), isExplode: true),
+            "cname_depth": (wrappedValue: cnameDepth?.encodeToJSON(), isExplode: true),
+            "isAuthoritative": (wrappedValue: isAuthoritative?.encodeToJSON(), isExplode: true),
         ])
 
         let localVariableNillableHeaders: [String: Any?] = [
@@ -154,7 +160,7 @@ open class DNSAPI {
      Historical DNS Lookup (v2.2)
      
      - parameter domainName: (query) Domain to look up. 
-     - parameter type: (query) Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. 
+     - parameter type: (query) all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400. 
      - parameter page: (query) Page of results to return. Defaults to 1. (optional, default to 1)
      - parameter sort: (query) Sort direction. Omit to leave the results unsorted. (optional)
      - parameter sortBy: (query) Field to sort on. Only applies when sort is given. (optional, default to .lastseen)
@@ -174,7 +180,7 @@ open class DNSAPI {
        - type: apiKey apiKey (QUERY)
        - name: ApiKeyAuth
      - parameter domainName: (query) Domain to look up. 
-     - parameter type: (query) Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. 
+     - parameter type: (query) all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400. 
      - parameter page: (query) Page of results to return. Defaults to 1. (optional, default to 1)
      - parameter sort: (query) Sort direction. Omit to leave the results unsorted. (optional)
      - parameter sortBy: (query) Field to sort on. Only applies when sort is given. (optional, default to .lastseen)
@@ -235,7 +241,7 @@ open class DNSAPI {
      Historical DNS Lookup (v2.3)
      
      - parameter domainName: (query) Domain to look up. 
-     - parameter type: (query) Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. 
+     - parameter type: (query) all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400. 
      - parameter page: (query) Page of results to return. Defaults to 1. (optional, default to 1)
      - parameter sort: (query) Sort direction. Omit to leave the results unsorted. (optional)
      - parameter sortBy: (query) Field to sort on. Only applies when sort is given. (optional, default to .lastseen)
@@ -255,7 +261,7 @@ open class DNSAPI {
        - type: apiKey apiKey (QUERY)
        - name: ApiKeyAuth
      - parameter domainName: (query) Domain to look up. 
-     - parameter type: (query) Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. 
+     - parameter type: (query) all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400. 
      - parameter page: (query) Page of results to return. Defaults to 1. (optional, default to 1)
      - parameter sort: (query) Sort direction. Omit to leave the results unsorted. (optional)
      - parameter sortBy: (query) Field to sort on. Only applies when sort is given. (optional, default to .lastseen)
@@ -289,6 +295,87 @@ open class DNSAPI {
     }
 
     /**
+     * enum for parameter sort
+     */
+    public enum Sort_dnsHistoricalV24: String, CaseIterable {
+        case asc = "asc"
+        case desc = "desc"
+    }
+
+    /**
+     * enum for parameter sortBy
+     */
+    public enum SortBy_dnsHistoricalV24: String, CaseIterable {
+        case firstseen = "firstSeen"
+        case lastseen = "lastSeen"
+    }
+
+    /**
+     * enum for parameter format
+     */
+    public enum Format_dnsHistoricalV24: String, CaseIterable {
+        case json = "json"
+        case xml = "xml"
+    }
+
+    /**
+     Historical DNS Lookup (v2.4)
+     
+     - parameter domainName: (query) Domain to look up. 
+     - parameter type: (query) all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400. 
+     - parameter page: (query) Page of results to return. Defaults to 1. (optional, default to 1)
+     - parameter sort: (query) Sort direction. Omit to leave the results unsorted. (optional)
+     - parameter sortBy: (query) Field to sort on. Only applies when sort is given. (optional, default to .lastseen)
+     - parameter format: (query)  (optional, default to .json)
+     - returns: HistoricalDnsResponseV24
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func dnsHistoricalV24(domainName: String, type: String, page: Int? = nil, sort: Sort_dnsHistoricalV24? = nil, sortBy: SortBy_dnsHistoricalV24? = nil, format: Format_dnsHistoricalV24? = nil) async throws -> HistoricalDnsResponseV24 {
+        return try await dnsHistoricalV24WithRequestBuilder(domainName: domainName, type: type, page: page, sort: sort, sortBy: sortBy, format: format).execute().body
+    }
+
+    /**
+     Historical DNS Lookup (v2.4)
+     - GET /v2.4/dns/historical
+     - Every record carries its own firstSeen and lastSeen. An entry still groups the records last seen on the same day, and its firstSeen is the earliest one among them. Up to v2.3 only the entry had dates, so records that shared a last seen day also shared one firstSeen. A name without history and a page after the last one both return HTTP 404. 2 credits per page (100 records/page).
+     - API Key:
+       - type: apiKey apiKey (QUERY)
+       - name: ApiKeyAuth
+     - parameter domainName: (query) Domain to look up. 
+     - parameter type: (query) all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400. 
+     - parameter page: (query) Page of results to return. Defaults to 1. (optional, default to 1)
+     - parameter sort: (query) Sort direction. Omit to leave the results unsorted. (optional)
+     - parameter sortBy: (query) Field to sort on. Only applies when sort is given. (optional, default to .lastseen)
+     - parameter format: (query)  (optional, default to .json)
+     - returns: RequestBuilder<HistoricalDnsResponseV24> 
+     */
+    open class func dnsHistoricalV24WithRequestBuilder(domainName: String, type: String, page: Int? = nil, sort: Sort_dnsHistoricalV24? = nil, sortBy: SortBy_dnsHistoricalV24? = nil, format: Format_dnsHistoricalV24? = nil) -> RequestBuilder<HistoricalDnsResponseV24> {
+        let localVariablePath = "/v2.4/dns/historical"
+        let localVariableURLString = WhoisFreaksAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "domainName": (wrappedValue: domainName.encodeToJSON(), isExplode: true),
+            "type": (wrappedValue: type.encodeToJSON(), isExplode: true),
+            "page": (wrappedValue: page?.encodeToJSON(), isExplode: true),
+            "sort": (wrappedValue: sort?.encodeToJSON(), isExplode: true),
+            "sortBy": (wrappedValue: sortBy?.encodeToJSON(), isExplode: true),
+            "format": (wrappedValue: format?.encodeToJSON(), isExplode: true),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<HistoricalDnsResponseV24>.Type = WhoisFreaksAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
      * enum for parameter format
      */
     public enum Format_dnsLive: String, CaseIterable {
@@ -299,15 +386,18 @@ open class DNSAPI {
     /**
      Live DNS Lookup
      
-     - parameter type: (query) all or comma-separated: A,MX,NS,TXT,SOA,SPF,AAAA,CNAME 
+     - parameter type: (query) all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400. 
      - parameter domainName: (query)  (optional)
      - parameter ipAddress: (query) Use for PTR lookups (optional)
      - parameter format: (query)  (optional, default to .json)
+     - parameter cnameDepth: (query) How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set relativeRecords&#x3D;false or isAuthoritative&#x3D;true to leave them out. (optional, default to 0)
+     - parameter relativeRecords: (query) Keeps the records picked up for other names along the way, such as a CNAME target&#39;s own records. Set false to return only the records whose name is the queried domain itself. PTR records are kept either way. (optional, default to true)
+     - parameter isAuthoritative: (query) Set true to read the records from the zone&#39;s own nameservers instead of a recursive resolver, so every TTL is the zone&#39;s full value rather than what is left of a cached copy. A name that is an alias into another zone then returns its CNAME and no address, because that is all the zone holds: pass cnameDepth to follow it. Answers read this way are not added to the DNS history database. (optional, default to false)
      - returns: DnsResponse
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func dnsLive(type: String, domainName: String? = nil, ipAddress: String? = nil, format: Format_dnsLive? = nil) async throws -> DnsResponse {
-        return try await dnsLiveWithRequestBuilder(type: type, domainName: domainName, ipAddress: ipAddress, format: format).execute().body
+    open class func dnsLive(type: String, domainName: String? = nil, ipAddress: String? = nil, format: Format_dnsLive? = nil, cnameDepth: Int? = nil, relativeRecords: Bool? = nil, isAuthoritative: Bool? = nil) async throws -> DnsResponse {
+        return try await dnsLiveWithRequestBuilder(type: type, domainName: domainName, ipAddress: ipAddress, format: format, cnameDepth: cnameDepth, relativeRecords: relativeRecords, isAuthoritative: isAuthoritative).execute().body
     }
 
     /**
@@ -317,13 +407,16 @@ open class DNSAPI {
      - API Key:
        - type: apiKey apiKey (QUERY)
        - name: ApiKeyAuth
-     - parameter type: (query) all or comma-separated: A,MX,NS,TXT,SOA,SPF,AAAA,CNAME 
+     - parameter type: (query) all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400. 
      - parameter domainName: (query)  (optional)
      - parameter ipAddress: (query) Use for PTR lookups (optional)
      - parameter format: (query)  (optional, default to .json)
+     - parameter cnameDepth: (query) How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set relativeRecords&#x3D;false or isAuthoritative&#x3D;true to leave them out. (optional, default to 0)
+     - parameter relativeRecords: (query) Keeps the records picked up for other names along the way, such as a CNAME target&#39;s own records. Set false to return only the records whose name is the queried domain itself. PTR records are kept either way. (optional, default to true)
+     - parameter isAuthoritative: (query) Set true to read the records from the zone&#39;s own nameservers instead of a recursive resolver, so every TTL is the zone&#39;s full value rather than what is left of a cached copy. A name that is an alias into another zone then returns its CNAME and no address, because that is all the zone holds: pass cnameDepth to follow it. Answers read this way are not added to the DNS history database. (optional, default to false)
      - returns: RequestBuilder<DnsResponse> 
      */
-    open class func dnsLiveWithRequestBuilder(type: String, domainName: String? = nil, ipAddress: String? = nil, format: Format_dnsLive? = nil) -> RequestBuilder<DnsResponse> {
+    open class func dnsLiveWithRequestBuilder(type: String, domainName: String? = nil, ipAddress: String? = nil, format: Format_dnsLive? = nil, cnameDepth: Int? = nil, relativeRecords: Bool? = nil, isAuthoritative: Bool? = nil) -> RequestBuilder<DnsResponse> {
         let localVariablePath = "/v2.0/dns/live"
         let localVariableURLString = WhoisFreaksAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -334,6 +427,9 @@ open class DNSAPI {
             "ipAddress": (wrappedValue: ipAddress?.encodeToJSON(), isExplode: true),
             "type": (wrappedValue: type.encodeToJSON(), isExplode: true),
             "format": (wrappedValue: format?.encodeToJSON(), isExplode: true),
+            "cnameDepth": (wrappedValue: cnameDepth?.encodeToJSON(), isExplode: true),
+            "relativeRecords": (wrappedValue: relativeRecords?.encodeToJSON(), isExplode: true),
+            "isAuthoritative": (wrappedValue: isAuthoritative?.encodeToJSON(), isExplode: true),
         ])
 
         let localVariableNillableHeaders: [String: Any?] = [
@@ -358,6 +454,7 @@ open class DNSAPI {
         case aaaa = "aaaa"
         case txt = "txt"
         case soa = "soa"
+        case spf = "spf"
     }
 
     /**
@@ -379,7 +476,7 @@ open class DNSAPI {
     /**
      Reverse DNS Lookup
      
-     - parameter value: (query) IP, CIDR, or record value 
+     - parameter value: (query) What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server. 
      - parameter type: (query)  
      - parameter exact: (query) Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
      - parameter page: (query)  (optional, default to 1)
@@ -399,7 +496,7 @@ open class DNSAPI {
      - API Key:
        - type: apiKey apiKey (QUERY)
        - name: ApiKeyAuth
-     - parameter value: (query) IP, CIDR, or record value 
+     - parameter value: (query) What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server. 
      - parameter type: (query)  
      - parameter exact: (query) Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
      - parameter page: (query)  (optional, default to 1)
@@ -444,6 +541,7 @@ open class DNSAPI {
         case aaaa = "aaaa"
         case txt = "txt"
         case soa = "soa"
+        case spf = "spf"
     }
 
     /**
@@ -473,7 +571,7 @@ open class DNSAPI {
     /**
      Reverse DNS Lookup (v2.2)
      
-     - parameter value: (query) IP, CIDR, or record value 
+     - parameter value: (query) What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server. 
      - parameter type: (query) DNS record type to search by. 
      - parameter exact: (query) Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
      - parameter page: (query) Page of results to return. Defaults to 1. (optional, default to 1)
@@ -494,7 +592,7 @@ open class DNSAPI {
      - API Key:
        - type: apiKey apiKey (QUERY)
        - name: ApiKeyAuth
-     - parameter value: (query) IP, CIDR, or record value 
+     - parameter value: (query) What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server. 
      - parameter type: (query) DNS record type to search by. 
      - parameter exact: (query) Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
      - parameter page: (query) Page of results to return. Defaults to 1. (optional, default to 1)
@@ -541,6 +639,7 @@ open class DNSAPI {
         case aaaa = "aaaa"
         case txt = "txt"
         case soa = "soa"
+        case spf = "spf"
     }
 
     /**
@@ -570,7 +669,7 @@ open class DNSAPI {
     /**
      Reverse DNS Lookup (v2.3)
      
-     - parameter value: (query) IP, CIDR, or record value 
+     - parameter value: (query) What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server. 
      - parameter type: (query) DNS record type to search by. 
      - parameter exact: (query) Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
      - parameter page: (query) Page of results to return. Defaults to 1. (optional, default to 1)
@@ -591,7 +690,7 @@ open class DNSAPI {
      - API Key:
        - type: apiKey apiKey (QUERY)
        - name: ApiKeyAuth
-     - parameter value: (query) IP, CIDR, or record value 
+     - parameter value: (query) What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server. 
      - parameter type: (query) DNS record type to search by. 
      - parameter exact: (query) Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
      - parameter page: (query) Page of results to return. Defaults to 1. (optional, default to 1)
@@ -623,6 +722,104 @@ open class DNSAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<ReverseDnsResponseV23>.Type = WhoisFreaksAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
+     * enum for parameter type
+     */
+    public enum ModelType_dnsReverseV24: String, CaseIterable {
+        case a = "a"
+        case mx = "mx"
+        case cname = "cname"
+        case ns = "ns"
+        case aaaa = "aaaa"
+        case txt = "txt"
+        case soa = "soa"
+        case spf = "spf"
+    }
+
+    /**
+     * enum for parameter sort
+     */
+    public enum Sort_dnsReverseV24: String, CaseIterable {
+        case asc = "asc"
+        case desc = "desc"
+    }
+
+    /**
+     * enum for parameter sortBy
+     */
+    public enum SortBy_dnsReverseV24: String, CaseIterable {
+        case firstseen = "firstSeen"
+        case lastseen = "lastSeen"
+    }
+
+    /**
+     * enum for parameter format
+     */
+    public enum Format_dnsReverseV24: String, CaseIterable {
+        case json = "json"
+        case xml = "xml"
+    }
+
+    /**
+     Reverse DNS Lookup (v2.4)
+     
+     - parameter value: (query) What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server. 
+     - parameter type: (query) DNS record type to search by. 
+     - parameter exact: (query) Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
+     - parameter page: (query) Page of results to return. Defaults to 1. (optional, default to 1)
+     - parameter sort: (query) Sort direction. Omit to leave the results unsorted. (optional)
+     - parameter sortBy: (query) Field to sort on. Only applies when sort is given. (optional, default to .lastseen)
+     - parameter format: (query)  (optional, default to .json)
+     - returns: ReverseDnsResponseV24
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func dnsReverseV24(value: String, type: ModelType_dnsReverseV24, exact: Bool? = nil, page: Int? = nil, sort: Sort_dnsReverseV24? = nil, sortBy: SortBy_dnsReverseV24? = nil, format: Format_dnsReverseV24? = nil) async throws -> ReverseDnsResponseV24 {
+        return try await dnsReverseV24WithRequestBuilder(value: value, type: type, exact: exact, page: page, sort: sort, sortBy: sortBy, format: format).execute().body
+    }
+
+    /**
+     Reverse DNS Lookup (v2.4)
+     - GET /v2.4/dns/reverse
+     - Same search as /v2.3/dns/reverse. Every record carries its own firstSeen and lastSeen, and the dates of an entry span all of its records. The total still stops at 10,000 and totalRecordsCapped reports whether it did. A search without matches and a page after the last one both return HTTP 404. 5 credits per page.
+     - API Key:
+       - type: apiKey apiKey (QUERY)
+       - name: ApiKeyAuth
+     - parameter value: (query) What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server. 
+     - parameter type: (query) DNS record type to search by. 
+     - parameter exact: (query) Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
+     - parameter page: (query) Page of results to return. Defaults to 1. (optional, default to 1)
+     - parameter sort: (query) Sort direction. Omit to leave the results unsorted. (optional)
+     - parameter sortBy: (query) Field to sort on. Only applies when sort is given. (optional, default to .lastseen)
+     - parameter format: (query)  (optional, default to .json)
+     - returns: RequestBuilder<ReverseDnsResponseV24> 
+     */
+    open class func dnsReverseV24WithRequestBuilder(value: String, type: ModelType_dnsReverseV24, exact: Bool? = nil, page: Int? = nil, sort: Sort_dnsReverseV24? = nil, sortBy: SortBy_dnsReverseV24? = nil, format: Format_dnsReverseV24? = nil) -> RequestBuilder<ReverseDnsResponseV24> {
+        let localVariablePath = "/v2.4/dns/reverse"
+        let localVariableURLString = WhoisFreaksAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "value": (wrappedValue: value.encodeToJSON(), isExplode: true),
+            "type": (wrappedValue: type.encodeToJSON(), isExplode: true),
+            "exact": (wrappedValue: exact?.encodeToJSON(), isExplode: true),
+            "page": (wrappedValue: page?.encodeToJSON(), isExplode: true),
+            "sort": (wrappedValue: sort?.encodeToJSON(), isExplode: true),
+            "sortBy": (wrappedValue: sortBy?.encodeToJSON(), isExplode: true),
+            "format": (wrappedValue: format?.encodeToJSON(), isExplode: true),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ReverseDnsResponseV24>.Type = WhoisFreaksAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
     }

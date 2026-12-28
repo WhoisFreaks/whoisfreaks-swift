@@ -62,7 +62,9 @@ Models/DgaFeatures.swift
 Models/DgaScore.swift
 Models/DnsBulkRequest.swift
 Models/DnsEntryV22.swift
+Models/DnsEntryV24.swift
 Models/DnsRecord.swift
+Models/DnsRecordV24.swift
 Models/DnsResponse.swift
 Models/DomainAvailabilityItem.swift
 Models/DomainAvailabilityItemV3.swift
@@ -79,6 +81,7 @@ Models/GeoNetwork.swift
 Models/GeolocationResponse.swift
 Models/HistoricalDnsResponse.swift
 Models/HistoricalDnsResponseV22.swift
+Models/HistoricalDnsResponseV24.swift
 Models/InetNum.swift
 Models/IpLocation.swift
 Models/IpReputationResponse.swift
@@ -104,6 +107,7 @@ Models/ResellerContactV3.swift
 Models/ReverseDnsResponse.swift
 Models/ReverseDnsResponseV22.swift
 Models/ReverseDnsResponseV23.swift
+Models/ReverseDnsResponseV24.swift
 Models/ReverseWhoisCountResponse.swift
 Models/ReverseWhoisResponse.swift
 Models/ReverseWhoisV3Response.swift
@@ -194,7 +198,9 @@ docs/DgaFeatures.md
 docs/DgaScore.md
 docs/DnsBulkRequest.md
 docs/DnsEntryV22.md
+docs/DnsEntryV24.md
 docs/DnsRecord.md
+docs/DnsRecordV24.md
 docs/DnsResponse.md
 docs/DomainAvailabilityAPI.md
 docs/DomainAvailabilityItem.md
@@ -214,6 +220,7 @@ docs/GeolocationAPI.md
 docs/GeolocationResponse.md
 docs/HistoricalDnsResponse.md
 docs/HistoricalDnsResponseV22.md
+docs/HistoricalDnsResponseV24.md
 docs/IPReputationAPI.md
 docs/IPWHOISAPI.md
 docs/InetNum.md
@@ -241,6 +248,7 @@ docs/ResellerContactV3.md
 docs/ReverseDnsResponse.md
 docs/ReverseDnsResponseV22.md
 docs/ReverseDnsResponseV23.md
+docs/ReverseDnsResponseV24.md
 docs/ReverseWhoisCountResponse.md
 docs/ReverseWhoisResponse.md
 docs/ReverseWhoisV3Response.md
