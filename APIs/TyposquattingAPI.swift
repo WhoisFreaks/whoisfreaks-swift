@@ -113,4 +113,55 @@ open class TyposquattingAPI {
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
     }
+
+    /**
+     Typosquatting Lookup with Variant Type (v3.1)
+     
+     - parameter keyword: (query) Brand or label to find lookalike domains for. Pass either keyword or pattern, not both. (optional)
+     - parameter pattern: (query) Wildcard search string, where &#39;*&#39; matches any characters. Pass either keyword or pattern, not both. (optional)
+     - parameter pageToken: (query) Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern, and send includeCombos again if the first request used it. (optional)
+     - parameter includeCombos: (query) Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. (optional, default to false)
+     - returns: TyposquattingResponseV31
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func typosquattingV31(keyword: String? = nil, pattern: String? = nil, pageToken: String? = nil, includeCombos: Bool? = nil) async throws -> TyposquattingResponseV31 {
+        return try await typosquattingV31WithRequestBuilder(keyword: keyword, pattern: pattern, pageToken: pageToken, includeCombos: includeCombos).execute().body
+    }
+
+    /**
+     Typosquatting Lookup with Variant Type (v3.1)
+     - GET /v3.1/domain/typos
+     - Find registered domains that look like a brand. Same request, results and price as v3.0; v3.1 also returns variantType for each domain, which says what kind of lookalike it is. Pass either keyword or pattern, not both. 5 credits per page.
+     - API Key:
+       - type: apiKey apiKey (QUERY)
+       - name: ApiKeyAuth
+     - parameter keyword: (query) Brand or label to find lookalike domains for. Pass either keyword or pattern, not both. (optional)
+     - parameter pattern: (query) Wildcard search string, where &#39;*&#39; matches any characters. Pass either keyword or pattern, not both. (optional)
+     - parameter pageToken: (query) Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern, and send includeCombos again if the first request used it. (optional)
+     - parameter includeCombos: (query) Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. (optional, default to false)
+     - returns: RequestBuilder<TyposquattingResponseV31> 
+     */
+    open class func typosquattingV31WithRequestBuilder(keyword: String? = nil, pattern: String? = nil, pageToken: String? = nil, includeCombos: Bool? = nil) -> RequestBuilder<TyposquattingResponseV31> {
+        let localVariablePath = "/v3.1/domain/typos"
+        let localVariableURLString = WhoisFreaksAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "keyword": (wrappedValue: keyword?.encodeToJSON(), isExplode: true),
+            "pattern": (wrappedValue: pattern?.encodeToJSON(), isExplode: true),
+            "pageToken": (wrappedValue: pageToken?.encodeToJSON(), isExplode: true),
+            "includeCombos": (wrappedValue: includeCombos?.encodeToJSON(), isExplode: true),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<TyposquattingResponseV31>.Type = WhoisFreaksAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
 }

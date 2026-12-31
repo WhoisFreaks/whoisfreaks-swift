@@ -6,6 +6,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**subdomainTyposquatting**](TyposquattingAPI.md#subdomaintyposquatting) | **GET** /v3.0/subdomains/typos | Subdomain Typosquatting Lookup
 [**typosquatting**](TyposquattingAPI.md#typosquatting) | **GET** /v3.0/domain/typos | Typosquatting Lookup
+[**typosquattingV31**](TyposquattingAPI.md#typosquattingv31) | **GET** /v3.1/domain/typos | Typosquatting Lookup with Variant Type (v3.1)
 
 
 # **subdomainTyposquatting**
@@ -108,6 +109,62 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**TyposquattingResponse**](TyposquattingResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **typosquattingV31**
+```swift
+    open class func typosquattingV31(keyword: String? = nil, pattern: String? = nil, pageToken: String? = nil, includeCombos: Bool? = nil, completion: @escaping (_ data: TyposquattingResponseV31?, _ error: Error?) -> Void)
+```
+
+Typosquatting Lookup with Variant Type (v3.1)
+
+Find registered domains that look like a brand. Same request, results and price as v3.0; v3.1 also returns variantType for each domain, which says what kind of lookalike it is. Pass either keyword or pattern, not both. 5 credits per page.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import WhoisFreaks
+
+let keyword = "keyword_example" // String | Brand or label to find lookalike domains for. Pass either keyword or pattern, not both. (optional)
+let pattern = "pattern_example" // String | Wildcard search string, where '*' matches any characters. Pass either keyword or pattern, not both. (optional)
+let pageToken = "pageToken_example" // String | Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern, and send includeCombos again if the first request used it. (optional)
+let includeCombos = true // Bool | Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. (optional) (default to false)
+
+// Typosquatting Lookup with Variant Type (v3.1)
+TyposquattingAPI.typosquattingV31(keyword: keyword, pattern: pattern, pageToken: pageToken, includeCombos: includeCombos) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **keyword** | **String** | Brand or label to find lookalike domains for. Pass either keyword or pattern, not both. | [optional] 
+ **pattern** | **String** | Wildcard search string, where &#39;*&#39; matches any characters. Pass either keyword or pattern, not both. | [optional] 
+ **pageToken** | **String** | Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern, and send includeCombos again if the first request used it. | [optional] 
+ **includeCombos** | **Bool** | Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. | [optional] [default to false]
+
+### Return type
+
+[**TyposquattingResponseV31**](TyposquattingResponseV31.md)
 
 ### Authorization
 

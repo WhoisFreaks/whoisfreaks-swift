@@ -58,7 +58,7 @@ A live WHOIS lookup returns structured JSON like this (trimmed):
 Swift Package Manager, in `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/WhoisFreaks/whoisfreaks-swift.git", from: "0.32.0")
+.package(url: "https://github.com/WhoisFreaks/whoisfreaks-swift.git", from: "0.33.0")
 ```
 
 Or in Xcode: File > Add Package Dependencies, then paste the repository URL.
@@ -217,6 +217,7 @@ All URIs are relative to `https://api.whoisfreaks.com`, except the database endp
 | DomainAvailabilityAPI | [bulkDomainAvailabilityV2](docs/DomainAvailabilityAPI.md#bulkdomainavailabilityv2) | POST /v2.0/domain/availability | Bulk Domain Availability Check |
 | DomainAvailabilityAPI | [domainAvailabilityV2](docs/DomainAvailabilityAPI.md#domainavailabilityv2) | GET /v2.0/domain/availability | Domain Availability Check with Suggestions |
 | TyposquattingAPI | [typosquatting](docs/TyposquattingAPI.md#typosquatting) | GET /v3.0/domain/typos | Typosquatting Lookup |
+| TyposquattingAPI | [typosquattingV31](docs/TyposquattingAPI.md#typosquattingv31) | GET /v3.1/domain/typos | Typosquatting Lookup with Variant Type (v3.1) |
 | DomainReputationAPI | [domainReputation](docs/DomainReputationAPI.md#domainreputation) | GET /v1/domain/security | Domain Reputation Lookup |
 
 ### IP geolocation and reputation

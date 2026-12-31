@@ -139,7 +139,9 @@ Models/TrustSignals.swift
 Models/TyposquatSubdomain.swift
 Models/TyposquatSubdomainsResponse.swift
 Models/TyposquattingDomain.swift
+Models/TyposquattingDomainV31.swift
 Models/TyposquattingResponse.swift
+Models/TyposquattingResponseV31.swift
 Models/UpdateFrequencies.swift
 Models/WhoisHistoricalItem.swift
 Models/WhoisHistoricalResponse.swift
@@ -284,7 +286,9 @@ docs/TyposquatSubdomain.md
 docs/TyposquatSubdomainsResponse.md
 docs/TyposquattingAPI.md
 docs/TyposquattingDomain.md
+docs/TyposquattingDomainV31.md
 docs/TyposquattingResponse.md
+docs/TyposquattingResponseV31.md
 docs/UpdateFrequencies.md
 docs/WHOISAPI.md
 docs/WhoisHistoricalItem.md
